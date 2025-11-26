@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<head>
+
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Language" content="es">
+
+    <title>35-5958 capítulo 3</title>
+
+    <!-- Librería y hoja de estilos KATEX  -->
+    <link rel="stylesheet" href="https://cursosabiertos.usfx.bo/materias/librerias/katex/katex.min.css">
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/katex/katex.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/katex/contrib/auto-render.min.js"></script>
+
+    <!-- Librerías y hojas de estilo CodeMirror -->
+    <link rel="stylesheet" href="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/lib/codemirror.min.css">
+    <link rel="stylesheet" href="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/theme/mdn-like.css">
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/lib/codemirror.min.js"></script>
+    <link rel="stylesheet" href="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/fold/foldgutter.min.css">
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/fold/foldcode.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/fold/brace-fold.min.js"></script>
+    <link rel="stylesheet" href="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/dialog/dialog.min.css">
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/dialog/dialog.min.js"></script>
+    <link rel="stylesheet" href="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/hint/show-hint.min.css">
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/hint/show-hint.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/hint/javascript-hint.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/search/searchcursor.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/search/search.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/comment/comment.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/wrap/hardwrap.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/mode/javascript/javascript.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/mode/css/css.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/mode/xml/xml.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/mode/markdown/markdown.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/mode/htmlmixed/htmlmixed.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/keymap/sublime.min.js"></script>
+
+    <!-- Librería Plotly -->
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script><style id="plotly.js-style-global"></style>
+
+    <!-- Librerías y hojas de estilo function-plot -->
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/function-plot/site/js/vendor/d3.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/function-plot/dist/function-plot.js"></script>
+    
+    <!-- Librería quantities -->
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/quantities/quantities.min.js"></script>
+
+    <!-- Librería GoJs para la creación de diagramas de flujo -->
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/gojs/release/go.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/flowchart_gojs.js"></script>
+
+    <!-- Librerías matemáticas propias -->
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/math.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/number.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/array.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/string.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/cplx.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/function.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/object.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/prq.js"></script>
+
+    <!-- Librería y hoja de estilos propias para la creación y manejo de la calculadora  -->
+    <link rel="stylesheet" href="https://cursosabiertos.usfx.bo/materias/librerias/src/cjs.css">
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/cjs.js"></script>
+
+    <!-- Librería y hoja de estilos propias para la creación y manejo de los capítulos -->
+    <link rel="stylesheet" href="https://cursosabiertos.usfx.bo/materias/librerias/src/texto.css">
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/texto.js"></script>
+
+    <!-- Librería del capítulo actual -->
+    <script src="https://cursosabiertos.usfx.bo/materias/sis101/capitulos/capitulo3/files/capitulo3.js"></script>
+
+    <!-- Fuentes empleadas en el capítulo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@300;400;500;600;700;800&amp;family=Roboto+Mono&amp;display=swap" rel="stylesheet">
+
+    <script>
+        function katexRender() {
+            renderMathInElement(document.getElementById("capitulo"));
+        }
+        document.addEventListener("DOMContentLoaded", katexRender);
+        window.onerror = function(msg, url, lineNo, columnNo, error) {
+            __error__ = msg;
+        };
+        window.onload = function(){
+            capitulo.iniciar();
+        };
+    </script>
+
+</head>
+
+<body class="text">  
+
+<div id="capitulo">
+
+    <button id="btGuardar" onclick="savePage()">Guardar</button>
+
+
+    <h1 class="text" onclick="alerta(capitulo.idPagina,'')" style="cursor: pointer;">Propiedades y métodos 2</h1>
+
+    <p class="text">Continuando con el estudio de las propiedades y métodos, en este capítulo se estudian las formas en que se pueden crear y añadir métodos (estáticos y dinámicos) a las <dfn class="style1">clases</dfn> (objetos constructores) y a los objetos literales.</p>
+
+
+
+    <h2 class="text">Funciones</h2>
+
+    <p class="text">Como ya se dijo, los métodos son el equivalente a las funciones de la programación estructurada y en realidad son funciones, sólo que están asociadas a una clase u objeto.</p>
+
+    <p class="text">En consecuencia, para crear métodos es necesario saber crear funciones. Por esa razón, en esta sección se hace un repaso de las diferentes formas en que pueden ser creadas.</p>
+
+    <p class="text">En JavaScript las funciones pueden ser creadas en al menos 3 formas: funciones estándar, funciones anónimas y funciones flecha. Además, las funciones anónimas y flecha, pueden ser inmediatamente invocadas (funciones IIFE).</p>
+
+    <p class="text">Las <strong class="style1">funciones estándar</strong> tienen esencialmente la misma estructura que las funciones en C/C++, excepto que, en lugar del tipo de dato devuelto, se escribe la palabra reservada <dfn class="style1">function</dfn>:</p>
+
+    <div class="codigo">function nombre_de_la_función(lista_de_parámetros) {<br>    Instrucciones JavaScript<br>    ...<br>    return valor/expresión;<br>}</div>
+
+    <p class="text">El <strong class="style1">nombre_de_la función</strong>, al ser un identificador, sigue las mismas reglas que se aplican a los nombres de las variables.</p>
+    
+    <p class="text">Las <strong class="style1">instrucciones JavaScript</strong> son instrucciones válidas del lenguaje, escritas una a continuación de otra y separadas con puntos y comas (<strong class="style1">;</strong>). Una función puede tener entre 1 y cientos de instrucciones.</p>
+
+    <p class="text">La instrucción de retorno: <strong class="style1">return</strong>, termina la ejecución de la función y devuelve el <dfn class="style1">valor</dfn> o el resultado de la <dfn class="style1">expresión</dfn>. Esta instrucción es opcional y puede estar ubicada en cualquier parte de la función, pero se recomienda que sea la última instrucción o parte de la última instrucción. Si en la función no se escribe la instrucción <strong class="style1">return</strong>, la función termina cuando se ejecuta su última instrucción y no devuelve ningún valor (el resultado es indefinido: <dfn class="style1">undefined</dfn>).</p>
+
+    <p class="text">La <strong class="style1">lista_de_parámetros</strong> son los nombres de las variables (separadas con comas) en las que la función recibe los datos que necesita. Al igual que en C/C++, los parámetros, así como las variables declaradas dentro de la función, son locales y temporales, es decir que sólo existen dentro de la función y dejan de existir (son destruidas) cuando la función termina.</p>
+
+    <p class="text">Por ejemplo, la siguiente instrucción crea la función estándar "sum2", que recibe dos valores en las variables "x" y "y" y devuelve su suma:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">function sum2(x, y) {<br>  return x+y;<br>}</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Una vez creada, la función puede ser llamada (empleada) simplemente escribiendo su nombre (<dfn class="style1">sum2</dfn>) y entre paréntesis, los valores a sumar. Por ejemplo, en las siguientes instrucciones, se emplea la función <dfn class="style1">sum2</dfn>, para calcular la suma de 7 y 12, 5.76 y 9.32 y 54.3123 y 89.2443:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">sum2(7, 12)</div>
+        <div class="resultado"></div>
+        <div class="instruccion">sum2(5.76, 9.32)</div>
+        <div class="resultado"></div>
+        <div class="instruccion">sum2(54.3123, 89.2443)</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="texto">Las funciones también pueden ser creadas como funciones anónimas:</p>
+
+    <div class="codigo">var|const|let nombre_de_la_función = function(lista_de_parámetros) {<br>    Instrucciones JavaScript<br>    ...<br>    return valor/expresión;<br>};</div>
+
+    <p class="text">Donde <strong class="style1">nombre_de_la_función</strong> es la variable en la cual se guarda la función. Este tipo de funciones se denominan anónimas porque la función en sí no tiene nombre, por eso es necesario guardarla en una variable. Como de costumbre, se emplea "var" cuando se declaran variables en la calculadora (para poder hacer correcciones en caso de error) y "const" (más frecuentemente que "let") cuando se crea al interior de un módulo, librería o función.</p>
+
+    <p class="text">El cuerpo de la función es el mismo que el de una función estándar, por lo que sólo cambia la forma de declararla, así la función suma2, en forma de una función anónima, es:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">var sum2 = function(x, y) {<br>  return x+y;<br>}</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Y se llama y emplea igual que una función estándar, así para sumar 10 y 15, se escribe:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">sum2(10, 15)</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Las funciones pueden ser creadas también como <dfn class="style1">funciones flecha</dfn>, de acuerdo a la siguiente sintaxis:</p>
+
+    <div class="codigo">var nombre_de_la_función = (lista_de_parámetros) =&gt; {<br>    Instrucciones JavaScript<br>    ...<br>    return valor/expresión;<br>};</div>
+
+    <p class="text">Que es una forma parecida a las funciones anónimas, excepto que no se emplea la palabra <dfn class="style1">function</dfn> y después de los parámetros se escribe una flecha: <strong class="styl1">=&gt;</strong>. Esta es la forma más práctica cuando la función consta de una sola expresión, pues en esos casos no se requieren ni las llaves, ni la instrucción de retorno (<strong class="style1">return</strong>). Así, la función "sum2", con una función flecha se crea con la siguiente instrucción:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">var sum2 = (x, y) =&gt; x+y;</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Y, por supuesto, se emplea igual que los otros tipos de funciones. Por ejemplo, para calcular la suma de 12 y 23, se escribe:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">sum2(12, 23)</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Pero además, si la función recibe un sólo parámetro, no es necesario encerrar ese parámetro entre paréntesis. Por ejemplo, para programar una función, que devuelva el resultado de la siguiente expresión:</p>
+
+    <table class="ecuacionsn">
+        <tbody><tr>
+            <td>
+                \[ \sqrt[3] {{y+ 4! + y^{3.2}} \over {\text{e}^y + \cos(y)} } \]
+            </td>
+            <td></td>
+        </tr>
+    </tbody></table>
+
+    <p class="text">Se escribe:</p>
+    
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">var fy = y =&gt; Math.cbrt((y+Math.factorial(4)+y**3.2)/(Math.exp(y)+Math.cos(y)));</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Que es empleada (es llamada) como de costumbre, es decir escribiendo el nombre de la función ("fy") y el valor requerido ("y") entre paréntesis, así el resultado de la expresión, para y=3.1, se calcula con:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">fy(3.1)</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Cuando es necesario crear una función, pero sólo es empleada una vez (algo que no es muy raro en programación) no es necesario guardarla, sino que puede ser creada y empleada (llamada) inmediatamente. Estas funciones se conocen como <strong class="style1">IIFE</strong>: Immediately Invoked Function Expresiones (Expresiones Función Invocadas Inmediatamente: funciones ifi).</p>
+
+    <p class="text">Las <strong class="style1">IIFE</strong> pueden ser creadas tanto con las funciones anónimas como con las funciones flecha de acuerdo al siguiente formato:</p>
+
+    <div class="codigo">(function(lista_de_parámetros) {<br>    // instrucciones JavaScript<br>    return valor/expresión;<br>})(valores_con_los_que_se_llama_a_la_función);<br><br>((lista_de_parámetros) =&gt; {<br>    // instrucciones JavaScript<br>    return valor/expresión;<br>})(valores_con_los_que_se_llama_a_la_función);</div>
+    
+    <p class="text">Por ejemplo, si se quiere calcular la suma de los cubos de 1, 5 y 9, se puede escribir la siguiente IIFE:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">(function(x, y, z) {<br>  return x**3+y**3+z**3;<br>})(1, 5, 9)</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">O también con:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">((x, y, z) =&gt; x**3+y**3+z**3)(1, 5, 9)</div>
+        <div class="resultado"></div>
+    </div>
+    
+    <p class="text">La función se encierra entre paréntesis, ya sea solo la función, sin los datos (de acuerdo al formato mostrado para la primera forma) o la función y los datos (de acuerdo al formato mostrado para la segunda forma) para que JavaScript trate a la función como una expresión y la ejecute inmediatamente.</p>
+
+    <p class="text">Cuando la expresión o problema a resolver requiere más de una instrucción, que es el caso más frecuente, las instrucciones deben separarse con puntos y comas y si se requieren variables adicionales, deben ser declaradas con <dfn class="style1">const</dfn> (si no son modificadas) o con <dfn class="style1">let</dfn> (si son modificadas, es decir, si su valor cambia dentro de la función). Por ejemplo para calcular el área de un triángulo, de lados "a", "b" y "c", con la siguiente expresión:</p>
+    
+    <table class="ecuacionsn">
+        <tbody><tr>
+            <td>
+                \[                \begin{aligned}                \text{Area} &amp;= \sqrt{s(s-a)(s-b)(s-c)}\\[0.3cm]                donde : &amp;\phantom{=}\\                s &amp;= \dfrac{a+b+c}{2}                \end{aligned}                 \]
+            </td>
+            <td></td>
+        </tr>
+    </tbody></table>
+
+    <p class="text">Se debe calcular (y guardar) primero el valor de "s", luego con ese valor se calcula el área del triángulo, es decir:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">function areaTriangulo(a, b, c) {<br>  const s = (a+b+c)/2;<br>  return Math.sqrt(s*(s-a)*(s-b)*(s-c));<br>}</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Como se puede ver la variable local <strong class="style1">s</strong> ha sido declarada como constante, que es lo correcto en este caso, porque su valor, una vez calculado, no cambia.</p>
+
+    <p class="text">Como de costumbre, para llamar a la función se escribe su nombre y entre paréntesis los valores separados con comas, como ocurre en las siguientes instrucciones:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">areaTriangulo(10, 15, 12)</div>
+        <div class="resultado"></div>
+        <div class="instruccion">areaTriangulo(17, 14, 19)</div>
+        <div class="resultado"></div>
+        <div class="instruccion">areaTriangulo(20, 30, 40)</div>
+        <div class="resultado"></div>
+    </div>
+    <br>
+
+    <div class="ejercicio" id="ejercicio1" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Elabore la función (estándar) "fun1" que reciba el número "x" y devuelva el valor de la siguiente expresión\[f(x) = x^3+2x^2+3x+4\]Luego, empleando la función elaborada, calcule los valores de la expresión para valores de "x" iguales a 2, 5 y 7 (una en cada instrucción).</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta1" class="calculadora" spellcheck="false"><div class="instruccion">function fun1(x){<br>  return x**3+2*x**2+3*x+4;<br>}</div><div class="resultado"></div><div class="instruccion">fun1(2)</div><div class="resultado"></div><div class="instruccion">fun1(5)</div><div class="resultado"></div><div class="instruccion">fun1(7)</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="5" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 1 -->
+    
+    <div class="ejercicio" id="ejercicio2" enunciado="1"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Elabore la función (anónima) "rcuarta", que reciba un número "x" y devuelva la raíz cuarta del número recibido, tomando en cuenta que:\[\sqrt[4]{x} = x^{1/4}\]Luego, empleando la función elaborada, calcule la raíz cuarta de 1.7, 4.5 y 12.3</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta5" class="calculadora" spellcheck="false"><div class="instruccion">var rcuarta=function(x){<br>  return x**(1/4);<br>}</div><div class="resultado"></div><div class="instruccion">rcuarta(1.7)</div><div class="resultado"></div><div class="instruccion">rcuarta(4.5)</div><div class="resultado"></div><div class="instruccion">rcuarta(12.3)</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="5" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 2 -->
+
+    <div class="ejercicio" id="ejercicio3" enunciado="1"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Elabore la función (flecha) "log7" que reciba un número "x" y devuelva el logaritmo en base 7 del número recibido, tomando en cuenta que:\[\log_7(x) = {\ln(x) \over \ln(7)}\]Luego, empleando la función elaborada, calcule el logaritmo en base 7 de 5.7, 12.3 y 31.2</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta8" class="calculadora" spellcheck="false"><div class="instruccion">var log7=x=&gt;Math.log(x)/Math.log(7);</div><div class="resultado"></div><div class="instruccion">log7(5.7)</div><div class="resultado"></div><div class="instruccion">log7(12.3)</div><div class="resultado"></div><div class="instruccion">log7(31.2)</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="5" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 3 -->
+    
+    <div class="ejercicio" id="ejercicio4" enunciado="2"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Elabore la función (estándar) "potn", que reciba un número entero "n" y un número real "x" y devuelva la potencia enésima "n" del número real "x". Luego, empleando la función elaborada, calcule la potencia quinta de 5.7, la potencia séptima de 12.3 y la potencia novena de 31.2.</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta12" class="calculadora" spellcheck="false"><div class="instruccion">function potn(n,x){<br>  return x**n;<br>}</div><div class="resultado"></div><div class="instruccion">potn(5,5.7)</div><div class="resultado"></div><div class="instruccion">potn(7,12.3)</div><div class="resultado"></div><div class="instruccion">potn(9,31.2)</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="6" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 4 -->
+    
+    <div class="ejercicio" id="ejercicio5" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Con una función anónima invocada inmediatamente (IIFE), calcule el valor de la siguiente expresión:\[\log \left({x^{3.2}+y^{1.6}+\text{e}^z}\over\sqrt[5]{x+y^z}\right)\]Para x=2.2, y=3.2 y z=4.5.</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta13" class="calculadora" spellcheck="false"><div class="instruccion">(function(x,y,z){<br>  return Math.log10((x**3.2+y**1.6+Math.exp(z))/Math.nthroot(x+y**z,5))<br>})(2.2,3.2,4.5)</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="6" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 5 -->
+    
+    <div class="ejercicio" id="ejercicio6" enunciado="2"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Con una función flecha invocada inmediatamente (IIFE), calcule el valor de la siguiente expresión:\[\left(\dfrac{\csc(y)}{\cosh(x)}-\cos(x) \right)^{0.36}\]Para x=9.2 y y=5.6.</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta18" class="calculadora" spellcheck="false"><div class="instruccion">((x,y)=&gt;(Math.csc(y)/Math.cosh(x)-Math.cos(x))**0.36)(9.2,5.6)</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="6" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 6 -->
+    
+    <div class="ejercicio" id="ejercicio7" enunciado="2"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Con una función anónima invocada inmediatamente, calcule el valor de la siguiente expresión:\[{\cosh^{-1}(x)+\sinh^{-1}(y)-\tanh^{-1}(z)} \over {x+y-z^{2.9}+7!}\]Para x=12.1, y=10.2 y z=0.5.</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta21" class="calculadora" spellcheck="false"><div class="instruccion">(function(x,y,z){<br>  return (Math.acosh(x)+Math.asinh(y)-Math.atanh(z))/(x+y-z**2.9+Math.factorial(7));<br>})(12.1,10.2,0.5)</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="6" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 7 -->
+
+
+
+
+    <h2 class="text">Parámetros</h2>
+
+    <p class="text">Los parámetros empleados hasta el momento son <strong class="style1">parámetros por valor</strong> y funcionan igual que en C/C++. Como su nombre sugiere, estos parámetros sólo guardan el valor que se les manda, sin importar que dicho valor sea literal, esté guardado en una variable o sea el resultado de una función o expresión.</p>
+    
+    <p class="text">Por ejemplo, si se llama a la función <dfn class="style1">sum2</dfn>, guardando previamente los valores a sumar en las variables "a" y "b": </p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">var a = 7, b = 8;<br>sum2(a, b)</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">La función <dfn class="style1">sum2</dfn>, no guarda las variables "a" y "b" en las variables "x" y "y", sino únicamente sus valores (los números 7 y 8).</p>
+    
+    <p class="text">Las variables originales permanecen inalteradas porque, como se dijo, la función no recibe las variables, sino únicamente sus valores. Como se puede comprobar en la siguiente función, que recibe dos números en los parámetros "c" y  "d", estos parámetros son modificados dentro de la función, pero, como se puede ver, las variables externas permanecen inalteradas.</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">var c = 5, d = 7;<br>print(c, d);<br>function fun1(c, d) {<br>  c = c*3;<br>  d = d*4;<br>  return c+d;<br>}<br>print(fun1(c, d));<br>print(c, d)</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Al igual que en C/C++, los parámetros pueden ser también <strong class="style1">parámetros por defecto</strong>, es decir que, en caso de no recibir ningún valor, toman el valor por defecto.</p>
+
+    <p class="text">Por ejemplo, en la siguiente función, que calcula la suma de hasta 3 números, los parámetros tienen valores por defecto iguales a cero:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">var suma = (a=0, b=0, c=0) =&gt; a+b+c;</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Si no se manda uno o más de los 3 valores, los parámetros que no reciben ningún valor toman el valor por defecto: 0. Ese es un valor conveniente en este caso, porque al ser cero el valor neutro en la suma, no interfiere en el resultado (0 más cualquier otro valor, devuelve el mismo valor), de esa manera la función devuelve el resultado correcto ya sea que se le mande uno, dos o los tres valores.</p>
+    
+    <p class="text">Así, a continuación, en la primera llamada que se hace a la función (con 3 valores) "a" es igual a 1, "b" es igual a 2 y "c" es igual a 3; en la segunda llamada (con 2 valores) "a" es igual a 1, "b" igual a 2 y "c" es igual a 0 (el valor por defecto); en la tercera llamada (con un valor) "a" es igual a 1, mientras que "b" y "c" son iguales a 0 (el valor por defecto) y en la última llamada (sin valores) "a", "b" y "c" son iguales a 0 (el por defecto):</p>
+        
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">suma(1, 2, 3)</div>
+        <div class="resultado"></div>
+        <div class="instruccion">suma(1, 2)</div>
+        <div class="resultado"></div>
+        <div class="instruccion">suma(1)</div>
+        <div class="resultado"></div>
+        <div class="instruccion">suma()</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Como se puede ver, en todos los casos la función devuelve el resultado correcto y cuando no se manda ningún valor, devuelve 0.</p>
+    
+    <p class="text">A diferencia de C/C++, en JavaScript los parámetros por defecto pueden estar en cualquier posición (no siempre al final). Para que la función emplee un valor por defecto, en uno de los parámetros que no están al final, se debe mandar el valor <dfn class="style1">undefined</dfn> en esa posición. Por ejemplo, para que <dfn class="style1">suma</dfn> emplee el valor por defecto para el segundo parámetro, se manda el valor undefined en la segunda posición:</p>
+        
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">suma(12, undefined, 45)</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">En este caso "a" toma el valor 12, "b" toma el valor 0 (el valor por defecto) y "c" toma el valor 45.</p>
+
+    <p class="text">Aunque estrictamente hablando, las funciones en JavaScript (al igual que en C/C++) no admiten <strong class="style1">parámetros nombrados</strong>, pueden ser emulados recurriendo a los objetos literales, de acuerdo a la siguiente sintaxis:</p>
+
+    <div class="codigo">({par1[=val1], par2[=val2], ..., parn[=valn]}={})</div>
+
+    <p class="text">Donde, <dfn class="style1">par1</dfn>, <dfn class="style1">par2</dfn>, etc., son los nombres de los parámetros. Como se puede ver, los parámetros nombrados también pueden tener valores iniciales por defecto. Los parámetros nombrados se caracterizan porque, como su nombre sugiere, los datos deben ser mandados incluyendo el nombre del parámetro y porque esos nombres pueden ser mandados en cualquier orden (a diferencia de los parámetros por valor y por defecto, que deben ser mandados en el orden en que fueron declarados).</p>
+
+    <p class="text">El símbolo de igualdad y las llaves (<b class="style1">={}</b>), son necesarios únicamente para los casos en los que se llama a la función sin mandar ningún valor. Si, al crear una función, se sabe con certeza que siempre será llamada con algún valor, entonces puede ser programada sin escribir el símbolo de igualdad y las llaves.</p>
+
+    <p class="text">Los parámetros nombrados son particularmente útiles cuando la función consta de 3 o más parámetros, porque, en esos casos, es más fácil recordar el nombre de los parámetros que la posición en la que fueron declarados.</p>
+
+    <p class="text">Por ejemplo, para calcular con la siguiente ecuación, la distancia (d) que alcanza un proyectil disparado con una velocidad inicial <dfn class="style1">\(v_0\)</dfn> (en m/s) y con un ángulo de disparo <dfn class="style1">θ</dfn> (en grados), siendo la aceleración de la gravedad <dfn class="syle1">g</dfn>:</p>
+
+    <table class="ecuacionsn">
+        <tbody><tr>
+            <td>
+                \[                d = \dfrac{v^2_0 \sin(2\theta)}{2g}                \]
+            </td>
+            <td></td>
+        </tr>
+    </tbody></table>
+
+    <p class="text">Se pueden emplear parámetros nombrados. En este caso, es conveniente declarar como parámetro nombrado, con un valor por defecto, la aceleración de la gravedad (<dfn class="style1">g</dfn>): 9.80665 (m/s<sup>2</sup>), porque ese valor, que corresponde a la gravedad estándar en la tierra, generalmente no cambia, por lo que rara vez se manda un valor diferente para el mismo:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">var alcance = function({v0, O, g=9.80665}={}) {<br>  // Se convierte el ángulo a radianes<br>  O = O*Math.PI/180;<br>  //Se calcula y devuelve la distancia<br>  return v0**2*Math.sin(2*O)/(2*g);<br>};</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Al igual que en C/C++, el texto escrito después de los dos quebrados (//) son <dfn class="style1">comentarios</dfn>. Como se sabe, los comentarios son ignorados por el lenguaje. Se emplean para documentar el código (hacer más entendible el código). Es aconsejable acostumbrarse a escribir comentarios, porque así es mucho más fácil recordar el razonamiento seguido al elaborar el programa.</p>
+
+    <p class="text">Llamando a la función, para calcular la distancia que alcanza un proyectil disparado con una velocidad inicial de 150 m/s y un ángulo de 30 grados, se obtiene:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">alcance({O:30, v0:150})</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Por lo tanto, el proyectil alcanza una distancia de 993.5 m.</p>
+    
+    <p class="text">El programa también puede ser elaborado, empleando la función <dfn class="style1">toRad</dfn>, para convertir el ángulo a radianes, en lugar de hacer la conversión explícita:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">var alcance_ = function({v0, O, g=9.80665}={}) {<br>  // Se convierte el ángulo a radianes<br>  O = Math.toRad(O);<br>  //Se calcula y devuelve la distancia<br>  return v0**2*Math.sin(2*O)/(2*g);<br>};</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Qué, por supuesto, devuelve el mismo resultado:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">alcance_({O:30, v0:150})</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">En este ejemplo se han mandado los datos a la inversa de como fueron declarados (en desorden) algo que es posible cuando se trabaja con parámetros nombrados.</p>
+    
+    <p class="text">Para obtener un resultado más preciso, se puede mandar también el valor de la aceleración local de la gravedad g=9.77721 m/s<sup>2</sup>:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">alcance({g:9.77721, O:30, v0:150})</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Que es casi 3 metros mayor al resultado anterior (note que, en este caso, los datos han sido mandados igualmente en desorden).</p>
+    
+    <div class="ejercicio" id="ejercicio8" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Si la función "fun1" ha sido declarada como:<br><span class="textocodigo">function fun1(a, b=3, c=4, d=7, e=9)</span><br>Escriba la instrucción con la cual se debe llamar a la función cuando los valores de a, b, c, d y e son: (pista: recuerde que no se deben mandar los valores que son iguales a los valores por defecto)</p></div><p class="pregunta" id="pregunta22"><span class="pregunta"></span>a=6, b=3, c=4, d=7, e=9, es: <span class="campo_literal correcta" tabindex="0" contenteditable="true">fun1(6)</span></p><p class="pregunta" id="pregunta23"><span class="pregunta"></span>a=3, b=9, c=4, d=7, e=9, es: <span class="campo_literal correcta" tabindex="0" contenteditable="true">fun1(3,9)</span></p><p class="pregunta" id="pregunta24"><span class="pregunta"></span>a=2, b=6, c=8, d=7, e=9, es: <span class="campo_literal correcta" tabindex="0" contenteditable="true">fun1(2,6,8)</span></p><p class="pregunta" id="pregunta25"><span class="pregunta"></span>a=2, b=5, c=4, d=8, e=9, es: <span class="campo_literal correcta" tabindex="0" contenteditable="true">fun1(2,5,undefined,8)</span></p><p class="pregunta" id="pregunta26"><span class="pregunta"></span>a=1, b=3, c=5, d=7, e=12, es: <span class="campo_literal correcta" tabindex="0" contenteditable="true">fun1(1,undefined,5,undefined,12)</span></p><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="15" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 8 -->
+    
+    <div class="ejercicio" id="ejercicio9" enunciado="2"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span></p></div><p class="pregunta"><span class="pregunta"></span>Programe la función flecha "prod5" que, empleando parámetros por defecto, calcule el producto de hasta 5 números: "a", "b", "c", "d" y "e".<span style="display:block;margin-top:8px;"></span>Luego (en párrafos de instrucción independientes) calcule el producto de: a) 1, 2, 3, 4, 5; b) 1, 2, 3, 4; c) 1, 2, 3; d) 1, 2 y e) 1.</p><div id="pregunta29" class="calculadora" spellcheck="false"><div class="instruccion">var prod5=(a=1,b=1,c=1,d=1,e=1)=&gt;a*b*c*d*e;</div><div class="resultado"></div><div class="instruccion">prod5(1,2,3,4,5)</div><div class="resultado"></div><div class="instruccion">prod5(1,2,3,4)</div><div class="resultado"></div><div class="instruccion">prod5(1,2,3)</div><div class="resultado"></div><div class="instruccion">prod5(1,2)</div><div class="resultado"></div><div class="instruccion">prod5(1)</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="6" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 9 -->
+
+    <div class="ejercicio" id="ejercicio10" enunciado="1"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span></p></div><p class="pregunta"><span class="pregunta"></span>Programe la función anónima "rcsum4" que, empleando parámetros por defecto, calcule la raíz cuadrada de la suma de los cuadrados de hasta 4 números: "a", "b", "c", "d".<span style="display:block;margin-top:8px;"></span>Luego (en párrafos de instrucción independientes) calcule la raíz cuadrada de la suma de los cuadrados de: a) 1, 2, 3, 4; b) 1, 2, 3; c) 1, 2; d) 1 y e) ningún número (llamar a la función sin mandar ningún dato).</p><div id="pregunta31" class="calculadora" spellcheck="false"><div class="instruccion">var rcsum4=function(a=0,b=0,c=0,d=0){<br>  return Math.sqrt(a**2+b**2+c**2+d**2);<br>}</div><div class="resultado"></div><div class="instruccion">rcsum4(1,2,3,4)</div><div class="resultado"></div><div class="instruccion">rcsum4(1,2,3)</div><div class="resultado"></div><div class="instruccion">rcsum4(1,2)</div><div class="resultado"></div><div class="instruccion">rcsum4(1)</div><div class="resultado"></div><div class="instruccion">rcsum4()</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="6" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 10 -->
+    
+    <div class="ejercicio" id="ejercicio11" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span></p></div><p class="pregunta"><span class="pregunta"></span>Programe la función estándar "rqprod3" que, empleando parámetros por defecto, calcule la raíz quinta del producto de los cubos de hasta 3 números: "a", "b", "c".<span style="display:block;margin-top:8px;"></span>Luego (en párrafos de instrucción independientes) calcule la raíz quinta del producto de los cubos de: a) 4, 3, 2; b) 4, 3; c) 4; d) ningún número (llamar a la función sin mandar ningún dato).</p><div id="pregunta33" class="calculadora" spellcheck="false"><div class="instruccion">function rqprod3(a=1,b=1,c=1){<br>  return Math.nthroot(a**3*b**3*c**3,5);<br>}</div><div class="resultado"></div><div class="instruccion">rqprod3(4,3,2)</div><div class="resultado"></div><div class="instruccion">rqprod3(4,3)</div><div class="resultado"></div><div class="instruccion">rqprod3(4)</div><div class="resultado"></div><div class="instruccion">rqprod3()</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="6" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 11 -->
+    
+    <div class="ejercicio" id="ejercicio12" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Si la función "fun2" ha sido declaración como:<br><span class="textocodigo">function fun2(a, {b=3, c=4, d=7, e=9}={})</span><br>Escriba la instrucción con la cual se debe llamar a la función cuando los valores de a, b, c, d y e son: (pista: recuerde que no se deben mandar los valores que son iguales a los valores por defecto)</p></div><p class="pregunta" id="pregunta36"><span class="pregunta"></span>a=6, b=3, c=4, d=7, e=9, es: <span class="campo_literal correcta" tabindex="0" contenteditable="true">fun2(6)</span></p><p class="pregunta" id="pregunta37"><span class="pregunta"></span>a=3, b=5, c=4, d=7, e=9, es: <span class="campo_literal correcta" tabindex="0" contenteditable="true">fun2(3,{b:5})</span></p><p class="pregunta" id="pregunta38"><span class="pregunta"></span>a=4, b=6, c=3, d=7, e=9, es: <span class="campo_literal correcta" tabindex="0" contenteditable="true">fun2(4,{b:6,c:3})</span></p><p class="pregunta" id="pregunta39"><span class="pregunta"></span>a=2, b=8, c=4, d=8, e=9, es: <span class="campo_literal correcta" tabindex="0" contenteditable="true">fun2(2,{b:8,d:8})</span></p><p class="pregunta" id="pregunta40"><span class="pregunta"></span>a=1, b=3, c=5, d=7, e=12, es: <span class="campo_literal correcta" tabindex="0" contenteditable="true">fun2(1,{c:5,e:12})</span></p><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="15" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 12 -->
+    
+    <div class="ejercicio" id="ejercicio13" enunciado="1"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Empleando la ecuación del movimiento de un proyectil:\[v_0 = \sqrt{\dfrac{2*d*g}{\sin(2\theta)}}\]</p></div><p class="pregunta"><span class="pregunta"></span>Programe la función anónima "velocidadInicial" que, reciba como parámetros nombrados, la distancia "d" (en m), el ángulo de tiro "O" (en grados), la aceleración de la gravedad "g" (valor por defecto igual a 9.80665 m/s<sup>2</sup>) y devuelva la velocidad inicial <dfn class="style1">v<sub>0</sub></dfn>, en m/s, con la que deberá ser lanzado un proyectil para alcanzar la distancia "d".<span style="display:block;margin-top:8px;"></span>Luego, en párrafos de instrucción independientes, calcule la velocidad inicial para alcanzar una distancia de: a) 1000 m, θ: 35°; b) 750 m, θ: 40°; d) 900 m, θ: 39°, g: 9.77721 m/s<sup>2</sup>; e) 1200 m, θ: 33°, g: 9.77422 m/s<sup>2</sup>.</p><div id="pregunta42" class="calculadora" spellcheck="false"><div class="instruccion">var velocidadInicial=function({d,O,g=9.80665}={}){<br>  O=O*Math.PI/180;<br>  return Math.sqrt(2*d*g/Math.sin(2*O));<br>}</div><div class="resultado"></div><div class="instruccion">velocidadInicial({d:1000,O:35})</div><div class="resultado"></div><div class="instruccion">velocidadInicial({d:750,O:40})</div><div class="resultado"></div><div class="instruccion">velocidadInicial({d:900,O:39,g:9.77721})</div><div class="resultado"></div><div class="instruccion">velocidadInicial({d:1200,O:33,g:9.77422})</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="12" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 13 -->
+    
+    <div class="ejercicio" id="ejercicio14" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Empleando las siguientes ecuaciones (ecuaciones del gas ideal):\[\begin{gathered}\begin{aligned}R &amp;= 8.205746\cdot{10^{-5}}\\[3mm]n &amp;= \dfrac{m}{M} \\[3mm] T &amp;= \dfrac{P \cdot{V}}{n\cdot{R}}\\[2mm]\end{aligned}\end{gathered}\]</p></div><p class="pregunta"><span class="pregunta"></span>Programe la función estándar "temperatura" que, empleando parámetros nombrados, reciba la masa "m" (en g), la presión "P", valor por defecto 1 (en atm), el volumen "V", valor por defecto 1000 (en m<sup>3</sup>), el peso molecular "M", valor por defecto 16.043 (en g/mol) y devuelva la temperatura (en Kelvin).<span style="display:block;margin-top:8px;"></span>Luego, en párrafos de instrucción independientes, calcule la temperatura a la que debe estar un tanque para almacenar: a) 665×10<sup>3</sup> g de metano, a 1 atm de presión, en un tanque de 1000 m<sup>3</sup>; b) 7×10<sup>5</sup> g de metano, a 1 atm de presión, en un tanque de 1000 m<sup>3</sup>; d) 2×10<sup>6</sup> g de metano, a 3 atm de presión, en un tanque de 1000 m<sup>3</sup>; e) 45×10<sup>5</sup> g de propano, a 5 atm de presión, en un tanque de 500 m<sup>3</sup> (M=44.097).</p><div id="pregunta44" class="calculadora" spellcheck="false"><div class="instruccion">function temperatura({m,P=1,V=1000,M=16.043}={}){<br>  const R=8.205746e-5;<br>  const n=m/M;<br>  return P*V/(n*R);<br>}</div><div class="resultado"></div><div class="instruccion">temperatura({m:665e3})</div><div class="resultado"></div><div class="instruccion">temperatura({m:7e5})</div><div class="resultado"></div><div class="instruccion">temperatura({m:2e6,P:3})</div><div class="resultado"></div><div class="instruccion">temperatura({m:45e5,P:5,V:500,M:44.097})</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="14" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 14 -->
+    
+    <div class="ejercicio" id="ejercicio15" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Empleando las siguientes ecuaciones (ecuaciones del gas ideal):\[\begin{gathered}\begin{aligned} R &amp;= 8.205746\cdot{10^{-5}}\\[3mm] n &amp;= \dfrac{P \cdot{V}}{R\cdot{T}}\\[3mm] m &amp;= n \cdot{M}\end{aligned}\end{gathered}\]</p></div><p class="pregunta"><span class="pregunta"></span>Programe la función estándar "masa" que reciba, empleando parámetros nombrados, la temperatura "T", valor por defecto 288.15 (en K), la presión "P", valor por defecto 1 (en atm), el volumen "V", valor por defecto 1000 (en m<sup>3</sup>), el peso molecular del gas "M", valor por defecto 16.043 (en g/mol) y devuelva la masa (en g).<span style="display:block;margin-top:8px;"></span>Luego, en párrafos de instrucción independientes, calcule la masa de combustible que puede ser almacenada en un tanque que se encuentra a: a) 288.15 K de temperatura, 1 atm de presión y que tiene un volumen de 1000 m<sup>3</sup>; b) 300.15 K de temperatura, 4 atm de presión y que tiene un volumen de 1000 m<sup>3</sup>; d) 310.15 K de temperatura, 7 atm de presión y que tiene un volumen de 1000 m<sup>3</sup>; e) 313.15 K de temperatura, 10 atm de presión, un volumen de 500 m<sup>3</sup>, siendo el combustible propano (M=44.097).</p><div id="pregunta47" class="calculadora" spellcheck="false"><div class="instruccion">function masa({T=288.15,P=1,V=1000,M=16.043}={}){<br>  const R=8.205746e-5;<br>  const n=P*V/(R*T);<br>  return n*M;<br>  <br>}</div><div class="resultado"></div><div class="instruccion">masa({})</div><div class="resultado"></div><div class="instruccion">masa({T:300.15,P:4})</div><div class="resultado"></div><div class="instruccion">masa({T:310.15,P:7})</div><div class="resultado"></div><div class="instruccion">masa({T:313.15,P:10,V:500,M:44.097})</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="14" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 15 -->
+
+    
+
+    <h2 class="text">Propiedades y métodos estáticos</h2>
+
+    <p class="text">Una vez que se sabe como declarar variables y crear funciones, se pueden añadir propiedades y métodos a las clases y objetos literales.</p>
+
+    <p class="text">Inicialmente se añadirán propiedades y métodos a las clases y objetos predefinidos, posteriormente serán añadidos a objetos y clases propias. <b>El añadir propiedades y métodos a un objeto predefinido no es una buena práctica</b>, porque se modifica un objeto creado por otro autor (en este caso ECMAScript) y los usuarios de este objeto, esperan que tenga únicamente las propiedades y métodos definidos por el autor. El incluir propiedades y métodos no definidos por el autor, puede dar lugar a errores difíciles de ubicar en el programa. En esta sección, se añaden propiedades y métodos a objetos predefinidos, únicamente porque aún no se cuenta con objetos propios.</p>
+
+    <p class="text">Como ya se dijo, las propiedades y métodos estáticos son simplemente variables y funciones normales, sólo que están asociadas a un objeto (literal o constructor).</p>
+
+    <p class="text">Para añadir una propiedad a una clase, se emplea la notación de punto, de acuerdo a la siguiente sintaxis:</p>
+
+    <div class="codigo">Nombre_de_la_clase.nombre_de_la_propiedad = valor;</div>
+
+    <p class="text">Así, en la siguiente instrucción, se añade la propiedad "miPropiedad" al objeto <dfn class="style1">Math</dfn>:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">Math.miPropiedad = "Propiedad estática";</div>
+        <div class="resultado"></div>
+    </div>
+    
+    <p class="text">La propiedad se recupera y utiliza con la notación de punto:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">Math.miPropiedad</div>
+        <div class="resultado"></div>
+    </div>
+    
+    <p class="text">Pudiendo, igualmente, ser modificada:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">Math.miPropiedad = "Propiedad modificada";<br>Math.miPropiedad</div>
+        <div class="resultado"></div>
+    </div>
+    
+    <p class="text">En consecuencia, las propiedades estáticas se crean y emplean de forma similar a las variables estándar, excepto que están precedidas por el nombre del objeto y no requieren de las instrucciones <dfn class="style1">var</dfn>, <dfn class="style1">let</dfn> o <dfn class="style1">const</dfn>.</p>
+    
+    <p class="text">Los métodos estáticos se crean, igualmente, empleando la notación de punto y son funciones normales. La función puede ser creada en cualquiera de las 3 formas estudiadas previamente.</p>
+    
+    <p class="text">Por ejemplo, en la siguiente instrucción, se añade al objeto <dfn class="style1">Math</dfn> el método <dfn class="style1">rquinta</dfn>, que calcula la raíz quinta de un número, empleando una función flecha:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">Math.rquinta = x =&gt; x**(1/5);</div>
+        <div class="resultado"></div>
+    </div>
+    
+    <p class="text">Los métodos añadidos se emplea igual que cualquiera de los método del objeto <dfn class="style1">Math</dfn>. Así, para calcular la raíz quinta de 23.67, se escribe:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">Math.rquinta(23.67)</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Igualmente se puede emplear una función anónima, así, en la siguiente instrucción se añade el método <dfn class="style1">log7</dfn> (que calcula el logaritmo en base 7) al objeto <dfn class="style1">Math</dfn>. Luego, el método es empleado para calcular el logaritmo en base 7 del número 12:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">Math.log7 = function(x) {<br>  return Math.log(x)/Math.log(7);<br>};</div>
+        <div class="resultado"></div>
+        <div class="instruccion">Math.log7(12)</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">También se puede emplear una función estándar. En ese caso primero se crea la función y luego se la asigna a la clase.</p>
+    
+    <p class="text">Por ejemplo, en las siguientes instrucciones se añade al objeto <dfn class="style1">Math</dfn> el método <dfn class="style1">areaCirculo</dfn> (que calcula el área de un círculo: π×r<sup>2</sup>). Luego se calcula el área de un círculo de 5 unidades de radio:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">function areaCirculo(r) {<br>  return Math.PI*r**2;<br>};</div>
+        <div class="resultado"></div>
+        <div class="instruccion">Math.areaCirculo = areaCirculo;</div>
+        <div class="resultado"></div>
+        <div class="instruccion">Math.areaCirculo(5)</div>
+        <div class="resultado"></div>
+    </div>
+    <br>
+
+    <div class="ejercicio" id="ejercicio16" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>En un párrafo de instrucción, añada al objeto Math, las propiedades estáticas: const1 y const2, con los valores 857.3 y 293, luego calcule la suma de estas propiedades.</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta50" class="calculadora" spellcheck="false"><div class="instruccion">Math.const1=857.3;<br>Math.const2=293;<br>print(Math.const1+Math.const2);</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="5" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 16 -->
+
+    <div class="ejercicio" id="ejercicio17" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Añada al objeto Math, como una función flecha, el método estático rcuarta, que calcule la raíz cuarta del número "x" recibido. Luego, en otra instrucción, calcule la raíz cuarta de 8.32</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta53" class="calculadora" spellcheck="false"><div class="instruccion">Math.rcuarta=x=&gt;x**(1/4);<br></div><div class="resultado"></div><div class="instruccion">Math.rcuarta(8.32)</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="6" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 17 -->
+
+    <div class="ejercicio" id="ejercicio18" enunciado="2"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Añada al objeto Math, como una función estándar, el método estático log9, que calcule el logaritmo en base 9 del número "x" recibido. Luego, en otra instrucción, calcule el logaritmo en base 9 de 7.38.</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta58" class="calculadora" spellcheck="false"><div class="instruccion">function log9(x){<br>  return Math.log(x)/Math.log(9);<br>}Math.log9=log9;</div><div class="resultado"></div><div class="instruccion">Math.log9(7.38)</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="6" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 18 -->
+
+    <div class="ejercicio" id="ejercicio19" enunciado="1"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Añada al objeto Math, como una función anónima, el método estático volCubo, que reciba el lado "l" de un cubo regular y calcule su volumen. Luego, en otra instrucción, calcule el volumen de un cubo con un lado igual a 5.8 metros.</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta60" class="calculadora" spellcheck="false"><div class="instruccion">Math.volCubo=function(l){<br>  return l**3;<br>};</div><div class="resultado"></div><div class="instruccion">Math.volCubo(5.8)</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="6" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 19 -->
+
+
+
+
+
+    <h2 class="text">Propiedades y métodos dinámicos</h2>
+
+    <p class="text">Las propiedades y métodos dinámicos, se añaden a la propiedad <strong class="style1">prototype</strong> de la clase, sin embargo, <b>el añadir propiedades y métodos dinámicos a un objeto predefinido (a una clase predefinida), es una práctica menos aconsejable aún que la de añadir objetos y métodos estáticos</b>, porque los métodos dinámicos afectan a todos los objetos creados a partir de la clase. En este capítulo (al igual que en la sección anterior) son añadidos sólo porque, por el momento, no se han creado aún clases propias (objetos constructores propios).</p>
+
+    <p class="text">Aunque es posible, <b>en la práctica no se añaden propiedades dinámicas a una clase</b>, porque, cuando se crean propiedades dinámicas, todos los objetos de esa clase tienen acceso a esas propiedades y normalmente, no tiene sentido que todos los objetos tengan acceso y puedan modificar las mismas propiedades.</p>
+
+    <p class="text">Por ejemplo la siguiente instrucción añade la propiedad dinámica <dfn class="style1">miPropiedad</dfn> a la clase <dfn class="style1">Number</dfn>:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">Number.prototype.miPropiedad = 23;</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Ahora, si se crean tres variables numéricas y se accede desde ellas a "miPropiedad", se obtiene, en todos los casos, el mismo valor:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">var x = 12.34, y = 151, z = 4.3e6;</div>
+        <div class="resultado"></div>
+        <div class="instruccion">x.miPropiedad</div>
+        <div class="resultado"></div>
+        <div class="instruccion">y.miPropiedad</div>
+        <div class="resultado"></div>
+        <div class="instruccion">z.miPropiedad</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">En este ejemplo ha sido posible acceder a la propiedad "miPropiedad" desde variables numéricas (desde números), porque (como se dijo) JavaScript convierte automáticamente los valores primitivos (como los números y las cadenas) en objetos.</p>
+
+    <p class="text">De hecho, se puede acceder a las propiedades y métodos de la clase <dfn class="style1">Number</dfn>, directamente desde cualquier número literal (sin necesidad de crear una variable):</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">(832.432).miPropiedad</div>
+        <div class="resultado"></div>
+        <div class="instruccion">(482).miPropiedad</div>
+        <div class="resultado"></div>
+        <div class="instruccion">(42e6).miPropiedad</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Sin embargo, como se puede ver en estos ejemplos, no tiene sentido que todos los objetos tengan acceso a un mismo valor, el cual, además, puede ser modificado por cualquiera de los objetos.</p>
+
+    <p class="text">Formalmente, aunque casi nunca se emplea con números y otros valores primitivos, los objetos (las instancias de una clase) se crean con el comando <strong class="style1">new</strong>. Por ejemplo, en las siguientes instrucciones se crean las variables "n1" y "n2" con los números 62 y 89.32, luego se suman y se accede a la propiedad "miPropiedad" (la que fue añadida en los ejemplos anteriores):</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">var n1 = new Number(62);<br>var n2 = new Number(89.32);</div>
+        <div class="resultado"></div>
+        <div class="instruccion">n1+n2</div>
+        <div class="resultado"></div>
+        <div class="instruccion">n1.miPropiedad</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Es importante recordar que la propiedad <strong class="style1">prototype</strong> sólo existe en las clases (en los objetos constructores), no en los objetos literales (como es el caso del objeto <dfn class="style1">Math</dfn>) ni en las instancias de una clase.</p>
+
+    <p class="text">Al contrario de lo que ocurre con las propiedades, <b>los métodos son añadidos, casi siempre, de forma dinámica</b>. Es así, porque no tiene sentido que todos los objetos tenga una copia del mismo método, pues las copias sólo consumirían memoria y recursos adicionales, inútilmente.</p>
+    
+    <p class="text">Todos los objetos creados a partir de una clase (las instancias) pueden llamar a los métodos dinámicos de la clase, a su vez, los método dinámicos tiene acceso a las propiedades (al estado) del objeto desde el cual son llamados.</p>
+
+    <p class="text">Por ejemplo, en la siguiente instrucción, se añade a la clase <dfn class="style1">Number</dfn> el método dinámico <dfn class="style1">volEsfera</dfn> (que calcula el volumen de una esfera: 4/3*π*r<sup>3</sup>) :</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">Number.prototype.volEsfera = function() {<br>  return 4/3*Math.PI*this**3;<br>};</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Donde la variable <strong class="style1">this</strong>, es el nombre que le asigna JavaScript (automáticamente) al objeto desde el cual se llama al método.</p>
+
+    <p class="text">Cuando JavaScript requiere el valor de un objeto, lo obtiene llamando al método <dfn class="style1">valueOf</dfn>. En el caso de los objetos de tipo <dfn class="style1">Number</dfn>, <dfn class="style1">valueOf</dfn>, devuelve el valor primitivo del número  (el número propiamente).</p>
+    
+    <p class="text">Así, cuando JavaScript encuentra <dfn class="style1">this</dfn> en una expresión matemática (como en el ejemplo) recupera su valor primitivo llamando al método <dfn class="style1">valueOf()</dfn> y emplea ese valor en las operaciones matemáticas.</p>
+
+    <p class="text">Para calcular con el método elaborado el volumen de una esfera de 6.72 metros de radio y el de otra de 5 metros de radio, se llama al método desde esos números:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">(6.72).volEsfera()</div>
+        <div class="resultado"></div>
+        <div class="instruccion">(5).volEsfera()</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">No obstante, se debe recordar que <dfn class="style1">this</dfn> es el objeto desde el cual se llama al método, no su valor primitivo (no el número propiamente). En consecuencia <dfn class="style1">this</dfn> no siempre se comporta como el valor primitivo. Por ejemplo, si se emplea <dfn class="style1">this</dfn>, con los métodos estáticos <dfn class="style1">isInteger</dfn> e <dfn class="style1">isFinite</dfn>, devuelve falso, aún cuando se llama al método desde un número entero, como se puede comprobar modificando el método de la siguiente forma:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">Number.prototype.volEsfera_ = function() {<br>  print(Number.isInteger(this));<br>  print(Number.isFinite(this));<br>  return 4/3*Math.PI*this**3;<br>};</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Y llamando al método desde un número entero, se obtiene:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">(12).volEsfera_()</div>
+        <div class="resultado"></div>
+    </div>
+    
+    <p class="text">Que debería devolver true y true (no false y false), porque se ha llamado al método desde un número entero. Sucede así, porque, como se dijo, en <dfn class="style1">isInteger</dfn> e <dfn class="style1">isFinite</dfn>, <dfn class="style1">this</dfn> es tratado como un objeto, no como un número.</p>
+
+    <p class="text">Para que un número sea tratado como tal dentro del método, no como un objeto, se debe recuperar su valor primitivo con el método <dfn class="style1">valueOf</dfn>, como se muestra en el siguiente método, donde "x" es el valor primitivo del número:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">Number.prototype.volEsfera__ = function() {<br>  const x = this.valueOf();<br>  print(Number.isInteger(x));<br>  print(Number.isFinite(x));<br>  return 4/3*Math.PI*x**3;<br>};</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Que ahora devuelve los resultados esperados:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">(12).volEsfera__()</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Si el método requiere datos adicionales (que no son parte de las propiedades del objeto) puede recibirlos como parámetros. Por ejemplo, el siguiente método calcula la raíz enésima del número desde el cual es llamado, pero como requiere el orden de la raíz y el orden no es una propiedad del número, debe ser recibido en forma de parámetro (n):</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">Number.prototype.raizn = function(n) {<br>  const x = this.valueOf();<br>  return x**(1/n);<br>};</div>
+        <div class="resultado"></div>
+    </div>
+    
+    <p class="text">Para calcular con este método la raíz cuarta de 8.23 y la raíz séptima de 12, se escribe:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">(8.23).raizn(4)</div>
+        <div class="resultado"></div>
+        <div class="instruccion">(12).raizn(7)</div>
+        <div class="resultado"></div>
+    </div>
+    
+    <p class="text">En este ejemplo, como el número está siendo empleado en una expresión matemática no es necesario crear la variable "x", porque como se explicó, en esos casos JavaScript llama automáticamente a <dfn class="style1">valueOf</dfn> para obtener el número primitivo. Por lo tanto, la siguiente versión del método:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">Number.prototype.raizn_ = function(n) {<br>  return this**(1/n);<br>};</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Devuelve los mismos resultados:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">(8.23).raizn_(4)</div>
+        <div class="resultado"></div>
+        <div class="instruccion">(12).raizn_(7)</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">No obstante, para evitar errores, cuando el método es llamado desde un número literal (que es lo más frecuente), se aconseja emplear <dfn class="style1">valueOf</dfn>, para garantizar que se trabaje con el valor primitivo del número y no con el objeto.</p>
+
+    <p class="text"><b>Los métodos dinámicos no pueden ser creados con funciones flecha</b>, porque, en las funciones flecha, JavaScript no crea la variable <strong class="style1">this</strong> y, en consecuencia, no es posible acceder a las propiedades del objeto desde el cual se llama al método.</p>
+
+    <p class="text">Todas las propiedades y métodos añadidos en este capítulo son temporales (dejan de existir cuando se cierra el capítulo). Para que las propiedades y métodos puedan ser reutilizadas, deben ser guardadas en un archivo externo (una librería), como se verá posteriormente.</p>
+
+    <div class="ejercicio" id="ejercicio20" enunciado="1"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Añada a la clase Number el método dinámico rsexta, que calcule la raíz sexta del número "n" desde el cual es llamado. Luego, en otra instrucción, calcule la raíz sexta de 6.39</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta63" class="calculadora" spellcheck="false"><div class="instruccion">Number.prototype.rsexta=function(){<br>  const n=this.valueOf();<br>  return n**(1/6);<br>};</div><div class="resultado"></div><div class="instruccion">(6.39).rsexta()</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="6" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 20 -->
+
+    <div class="ejercicio" id="ejercicio21" enunciado="1"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Añada a la clase Number el método dinámico log5, que calcule el logaritmo en base 5 del número "x" desde el cual es llamado. Luego, en otra instrucción, calcule el logaritmo en base 5 de 30.62.</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta66" class="calculadora" spellcheck="false"><div class="instruccion">Number.prototype.log5=function(){<br>  const x=this.valueOf();<br>  return Math.log(x)/Math.log(5);<br>};</div><div class="resultado"></div><div class="instruccion">(30.62).log5()</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="6" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 21 -->
+
+    <div class="ejercicio" id="ejercicio22" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Añada a la clase Number el método dinámico areaCuadrado, que calcule el área, correspondiente al lado "l" del cuadrado desde el cual es llamado. Luego, en otra instrucción, calcule el área de un cuadrado con un lado igual a 5.421 metros.</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta68" class="calculadora" spellcheck="false"><div class="instruccion">Number.prototype.areaCuadrado=function(){<br>  const l=this.valueOf();<br>  return l*l;<br>};</div><div class="resultado"></div><div class="instruccion">(5.421).areaCuadrado()</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="6" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 22 -->
+
+    <div class="ejercicio" id="ejercicio23" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Añada a la clase Number el método dinámico logn, que calcule el logaritmo en base "n" del número "x" desde el cual es llamado. Luego, en otra instrucción, calcule el logaritmo en base 6 de 7.51.</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta71" class="calculadora" spellcheck="false"><div class="instruccion">Number.prototype.logn=function(n){<br>  const x=this.valueOf();<br>  return Math.log(x)/Math.log(n);<br>};</div><div class="resultado"></div><div class="instruccion">(7.51).logn(6)</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="6" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 23 -->
+
+
+
+
+
+    <div id="generarPrueba"><br><hr><label class="lnotacapitulo">Nota del capítulo: </label><input type="text" id="notaCapitulo" disabled="disabled" class="itnotacapitulo"><br><br><button id="btGenerarPrueba" style="visibility: visible;" onclick="capitulo.registrarCapitulo()">Iniciar defensa</button><button id="btEmplearBono" style="margin-left:1.1rem;width:9.686rem;display:none;" onclick="capitulo.emplearBono()">Emplear Bono</button><br><br></div>
+
+
+<p style="font-size: 0.9em;text-align:right;color: #0000ff2e;font-weight:bolder;position:fixed;top:-15px;right:20px;z-index:15;user-select:none;">Hernan G. Peñaranda V.</p></div><!-- Cierre del div capítulo -->
+
+<span id="dato" style="display:none;">KqbJCJ0n938lCZ0oDIGpDIqrEJKu93CqE30aCJSq934tD2GnC30aC2HlCNPvH000</span>
+<span id="reg" style="display:none;" data-scroll-y="21798">CJ4mCJioCJ4mEp8nCJ0xCp0nCJinCJ0nEpCmCJ4xCp0nCJinCJipC30nEp8mCJ0xCJ4mC3inCJioC34mEp4nC30xCJ4mC3inCJ0mEp4nC30xCp4mCJioC34mEp8mCJ0xCZ0nC3inCJ0mEp4nC300</span>
+
+
+
+
+<div id="divDialogo" style="display: none;"><div onfocus="document.querySelector('#divDialogo input').focus();"><div>Carnet universitario</div><div>Escriba el número de su carnet universitario, verificando que el guión haya sido correctamente insertado.</div><input type="text" onkeydown="return Capitulo.divDialogo.funKeydown(event)" onkeyup="Capitulo.divDialogo.funKeyup(event)"><div><button onclick="Capitulo.divDialogo.funClick('aceptar');">Aceptar</button><button style="margin-left:35px;" onclick="Capitulo.divDialogo.funClick('cancelar');">Cancelar</button></div></div></div></body>

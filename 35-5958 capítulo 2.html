@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<head>
+
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Language" content="es">
+
+    <title>35-5958 capítulo 2</title>
+
+
+    <!-- Librería y hoja de estilos KATEX  -->
+    <link rel="stylesheet" href="https://cursosabiertos.usfx.bo/materias/librerias/katex/katex.min.css">
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/katex/katex.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/katex/contrib/auto-render.min.js"></script>
+
+    <!-- Librerías y hojas de estilo CodeMirror -->
+    <link rel="stylesheet" href="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/lib/codemirror.min.css">
+    <link rel="stylesheet" href="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/theme/mdn-like.css">
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/lib/codemirror.min.js"></script>
+    <link rel="stylesheet" href="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/fold/foldgutter.min.css">
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/fold/foldcode.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/fold/brace-fold.min.js"></script>
+    <link rel="stylesheet" href="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/dialog/dialog.min.css">
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/dialog/dialog.min.js"></script>
+    <link rel="stylesheet" href="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/hint/show-hint.min.css">
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/hint/show-hint.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/hint/javascript-hint.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/search/searchcursor.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/search/search.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/comment/comment.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/wrap/hardwrap.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/mode/javascript/javascript.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/mode/css/css.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/mode/xml/xml.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/mode/markdown/markdown.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/mode/htmlmixed/htmlmixed.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/keymap/sublime.min.js"></script>
+    
+    <!-- Librería Plotly -->
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script><style id="plotly.js-style-global"></style><style id="plotly.js-style-global"></style>
+    
+    <!-- Librerías y hojas de estilo function-plot -->
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/function-plot/site/js/vendor/d3.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/function-plot/dist/function-plot.js"></script>
+    
+    <!-- Librería quantities -->
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/quantities/quantities.min.js"></script>
+
+    <!-- Librería GoJs para la creación de diagramas de flujo -->
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/gojs/release/go.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/flowchart_gojs.js"></script>
+
+    <!-- Librerías matemáticas propias -->
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/math.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/number.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/array.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/string.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/cplx.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/function.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/object.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/prq.js"></script>
+
+    <!-- Librería y hoja de estilos propias para la creación y manejo de la calculadora  -->
+    <link rel="stylesheet" href="https://cursosabiertos.usfx.bo/materias/librerias/src/cjs.css">
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/cjs.js"></script>
+
+    <!-- Librería y hoja de estilos propias para la creación y manejo de los capítulos -->
+    <link rel="stylesheet" href="https://cursosabiertos.usfx.bo/materias/librerias/src/texto.css">
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/texto.js"></script>
+
+    <!-- Librería del capítulo actual -->
+    <script src="https://cursosabiertos.usfx.bo/materias/sis101/capitulos/capitulo2/files/capitulo2.js"></script>
+
+    <!-- Fuentes empleadas en el capítulo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@300;400;500;600;700;800&amp;family=Roboto+Mono&amp;display=swap" rel="stylesheet">
+
+    <script>
+        function katexRender() {
+            renderMathInElement(document.getElementById("capitulo"));
+        }
+        document.addEventListener("DOMContentLoaded", katexRender);
+        window.onerror = function(msg, url, lineNo, columnNo, error) {
+            __error__ = msg;
+        };
+        window.onload = function(){
+            capitulo.iniciar();
+        };
+    </script>
+
+</head>
+
+<body class="text">  
+
+
+<div id="capitulo">
+
+    <button id="btGuardar" style="z-index:15;" onclick="savePage()">Guardar</button>
+
+
+    <h1 class="text">Clases, objetos, propiedades y métodos 1</h1>
+
+    <p class="text">Como se dijo en el anterior capítulo, las propiedades (o atributos) son el equivalente a las variables y constantes de la programación estructurada, mientras que los métodos son el equivalente a las funciones de la programación estructurada.</p>
+
+    <p class="text">Dado que las propiedades son análogas a las variables, se hace una breve introducción a las variables en JavaScript.</p>
+
+    <h2 class="text">Variables</h2>
+
+    <p class="text">En programación, los nombres que se asignan a los diferentes elementos del programa tienen el denominativo general de <dfn class="style1">identificadores</dfn>. Los nombres de las variables y constantes son también identificadores y en consecuencia, deben seguir las reglas generales para nombrar identificadores (la sintaxis).</p>
+
+    <p class="text">En general, los <dfn class="style1">identificadores</dfn> pueden ser nombrados empleado letras, números, guiones bajos (<b class="style1">_</b>) y el símbolo de dólar (<b class="style1">$</b>), pero el nombre debe comenzar siempre con una letra, un guión bajo (<b class="style1">_</b>) o el símbolo <b class="style1">$</b>.</p>
+
+    <p class="text">No obstante, JavaScript es mucho más flexible y permite emplear como primer carácter acentos, eñes, letras griegas y en general cualquiera de los cientos de caracteres Unicode que tienen la propiedad <a href="https://codepoints.net/search?IDS=1" target="blank">Id_Start</a>. El resto del nombre puede contener cualquiera de los caracteres del conjunto Unicode (más amplio) con la propiedad <a href="https://codepoints.net/search?IDC=1" target="blank">ID_Continue</a>.</p>
+
+    <p class="text">Las variables en programación, al igual que en álgebra, son símbolos que representan algún tipo de información. En JavaScript, en particular, las variables pueden representar (hacer referencia) a todos los tipos de datos disponibles en el lenguaje. A diferencia de C/C++, las variables en JavaScript no tienen un tipo de dato fijo, por lo que pueden hacer referencia a cualquier tipo de dato.</p>
+
+    <p class="text">A diferencia de C/C++, JavaScript es un lenguaje interpretado, es decir que ejecuta las instrucciones inmediatamente a medida que las va leyendo en el código. Esta característica confiere gran flexibilidad a todos sus componentes, incluidas las variables.</p>
+    
+    <p class="text">Para crear (declarar) variables en JavaScript se emplean las palabras reservadas <dfn class="style1">var</dfn>, <dfn class="style1">let</dfn> y <dfn class="style1">const</dfn>. <dfn class="style1">Var</dfn> crea variables que son válidas en todo el módiulo en que son creadas, mientras que <dfn class="style1">let</dfn> y <dfn class="style1">const</dfn> crean variables que son válidas únicamente en el bloque en que son creadas.</p>
+
+    <p class="text">Aunque su nombre sugiere lo contrario, las constantes (<dfn class="style1">const</dfn>) en JavaScript (al igual que en C/C++ y en la mayoría de los lenguajes de programación) son también variables, sólo que su valor no puede ser modificado, por esa razón son conocidas también como <dfn class="style1">variables inmutables</dfn>.</p>
+
+    <p class="text">Una variable puede ser sólo creada (declarada) o puede ser creada con un valor inicial (variable iniciada).</p>
+
+    <p class="text">Por ejemplo, para solo crear las variables "a", "b", "c", "d" y "e", se escribe:</p>
+            
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">var a; <br>var b;<br>var c, d, e;</div>
+        <div class="resultado"></div>
+    </div>
+    
+    <p class="text">Estas variables tienen el valor <dfn class="style1">undefined</dfn> (indefinido):</p>
+    
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">print(a, b, c, d, e)</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Observe que, al igual que en C/C++, las variables pueden ser declaradas una por una, como ocurre con las variables a y b, o dos o más al mismo tiempo (separándolas con comas) como ocurre con las variables c, d y e.</p>
+    
+    <p class="text">Observe también que, al igual que en C/C++, al final de cada instrucción se debe escribir un punto y coma (<b class="style1">;</b>). En realidad, el punto y coma sólo es necesario si la instrucción no termina con un salto de línea, no obstante, si la siguiente línea comienza con un paréntesis u otro símbolo de agrupación u operador, se produce un error. Por esa razón <b>se debe escribir siempre un punto y coma al final de cada instrucción</b> y en la calculadora JavaScript, el punto y coma es imprescindible, <b>excepto en la última línea, donde si se escribe un punto y coma, el resultado no es mostrado</b>.</p>
+
+    <p class="text">En el ejemplo se ha empleado también la instrucción <dfn class="style1">print</dfn>.  Esta instrucción imprime (en la calculadora) el valor de las variables o datos que se le mandan. Se emplea en este ejemplo porque se imprime el valor de cinco variables a la vez. Si sólo se quiere imprimir el valor de una variable y esa variable se encuentra en la última línea de la calculadora (o es la única instrucción) simplemente se escribe su nombre, por ejemplo, para imprimir el valor de la variable "b", simplemente se escribe b:</p>
+    
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">b</div>
+        <div class="resultado"></div>
+    </div>
+    
+    <p class="text">Igualmente, se emplea <dfn class="style1">print</dfn>, cuando el valor a imprimir no es la última de las instrucciones, como en el siguiente ejemplo:</p>
+    
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">print(a);<br>print(b);<br>print(c);<br>d</div>
+        <div class="resultado"></div>
+    </div>
+    <br>
+
+    <p class="text">El equivalente (más avanzado) a <dfn class="style1">print</dfn>, en las consolas de los navegadores y otras herramientas de desarrollo, es <dfn class="style1">console.log</dfn>.</p>
+    
+    <div class="ejercicio" id="ejercicio1" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Seleccione las opciones que complementan correctamente la expresión:</p></div><p class="pregunta" id="pregunta1"><span class="pregunta"></span>Las <span class="campo_arrastrar correcta" tabindex="0" data-opciones="variables&amp;@%clases&amp;@%cadenas&amp;@%funciones&amp;@%constantes" onclick="Pregunta.mostrarOpcionesCampo(this)" onkeydown="if (event.key=='Enter' || event.key==' ') {Pregunta.mostrarOpcionesCampo(this); event.preventDefault(); event.stopPropagation();}">constantes</span> son conocidas también como <span class="campo_arrastrar correcta" tabindex="0" data-opciones="variables globales&amp;@%variables locales&amp;@%variables temporales&amp;@%variables finales&amp;@%variables inmutables" onclick="Pregunta.mostrarOpcionesCampo(this)" onkeydown="if (event.key=='Enter' || event.key==' ') {Pregunta.mostrarOpcionesCampo(this); event.preventDefault(); event.stopPropagation();}">variables inmutables</span></p><p class="pregunta" id="pregunta2"><span class="pregunta"></span>Para <span class="campo_arrastrar correcta" tabindex="0" data-opciones="eliminar&amp;@%declarar&amp;@%renombrar&amp;@%usar" onclick="Pregunta.mostrarOpcionesCampo(this)" onkeydown="if (event.key=='Enter' || event.key==' ') {Pregunta.mostrarOpcionesCampo(this); event.preventDefault(); event.stopPropagation();}">declarar</span> una constante, se emplea la palabra reservada <span class="campo_arrastrar correcta" tabindex="0" data-opciones="let&amp;@%delete&amp;@%const&amp;@%erase&amp;@%create" onclick="Pregunta.mostrarOpcionesCampo(this)" onkeydown="if (event.key=='Enter' || event.key==' ') {Pregunta.mostrarOpcionesCampo(this); event.preventDefault(); event.stopPropagation();}">const</span>.</p><p class="pregunta"><span class="pregunta"></span>Con relación a las variables en Javascript:</p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta3" id="opcion11" checked=""><span class="opcionMultiple"></span><label for="opcion11">En general, los nombres que se asignan a los diferentes elementos de un programa, se conocen como identificadores.</label></p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta3" id="opcion7" checked=""><span class="opcionMultiple"></span><label for="opcion7">Cuando se declaran en una misma instrucción, se separan con comas (,).</label></p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta3" id="opcion6"><span class="opcionMultiple"></span><label for="opcion6">Cuando son declaradas e iniciadas, su valor es "undefined"</label></p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta3" id="opcion2"><span class="opcionMultiple"></span><label for="opcion2">Son símbolos que guardan sólo números enteros o reales.</label></p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta3" id="opcion4"><span class="opcionMultiple"></span><label for="opcion4">Las variables pueden ser creadas con las palabras reservadas "int", "float" y "double".</label></p><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="8" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- ejercicio 1 -->
+
+
+
+    <p class="text">Para asignar un valor a una variable se emplea, al igual que en C/C++, el <dfn class="style1">operador de asignación</dfn> <b class="style1">=</b>, que tiene la siguiente sintaxis:</p>
+
+    <div class="codigo javascript">[var | let | const] nombre_de_la_variable = valor o expresión</div>
+
+    <p class="text">Es decir que la sentencia de asignación puede estar precedida (cuando se crean variables) por <dfn class="style1">var</dfn>, <dfn class="style1">let</dfn> o <dfn class="style1">const</dfn>. Si la variable fue creada previamente, para asignarle un nuevo valor, se escribe directamente el nombre de la variable (sin  <dfn class="style1">var</dfn> o <dfn class="style1">let</dfn>, al igual que en C/C++). Las variables declaradas con <dfn class="style1">const</dfn> no pueden ser modificadas, por lo que no es posible asignarles un nuevo valor.</p>
+
+    <p class="text">Por ejemplo, con las siguientes instrucciones se crean las variables "x", "y" y "z" con los valores 4, 5 y 7.213×10<sup>6</sup>:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">var x = 4;<br>var y = 5;<br>var z = 7.213e6</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Cuando una variable recibe un valor, asume el tipo de dato correspondiente al valor que recibe, así, en este caso, las variables "x", "y" y "z" son ahora de tipo <dfn class="style1">number</dfn> (pues han recibido un número). El tipo de dato asociado a una variable puede ser obtenido con el comando <dfn class="style1">typeof</dfn>:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">print(typeof x);<br>print(typeof y);<br>print(typeof z)</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Sin embargo, en JavaScript esta asociación no es permanente. Si la variable recibe otro valor, asume el tipo del dato correspondiente al nuevo valor recibido.</p>
+    
+    <p class="text">Al imprimir las variables, se obtiene, como era de esperar, los valores asignados:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">print(x, y, z)</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Con las variables se pueden llevar a cabo las mismas operaciones que con los tipos de datos que guardan, así, como en este ejemplo son datos numéricos, se pueden realizar todas las operaciones estudiadas en el anterior capítulo, por ejemplo, calcular la hipotenusa de los números guardados en "x" y "y":</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">Math.sqrt(x**2+y**2)</div>
+        <div class="resultado"></div>
+    </div>
+    
+    <p class="text">Valor que puede ser calculado, también, con el método estático, <dfn class="style">hypot</dfn>:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">Math.hypot(x, y)</div>
+        <div class="resultado"></div>
+    </div>
+    <br>
+
+    <div class="ejercicio" id="ejercicio2" enunciado="1"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Cree las variables "v1", "v2" y "v3", con los números 11, 21 y 35 y muestre sus valores (con "print").</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta5" class="calculadora" spellcheck="false"><div class="instruccion">var v1=11,<br>    v2=21,<br>    v3=35;<br>print(v1,v2,v3)</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="3" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- ejercicio 2 -->
+
+    <div class="ejercicio" id="ejercicio3" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Cree las variables "x1", "x2" y "x3", con los números 12.34, 143 y 200.53, muestre su valor (con "print") y muestre el tipo de dato de cada una de ellas (también con "print").</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta7" class="calculadora" spellcheck="false"><div class="instruccion">var x1=12.34,<br>    x2=143,<br>    x3=200.53;<br>print(x1,x2,x3);<br>print(typeof x1,typeof x2,typeof x3)</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="5" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- ejercicio 3 -->
+
+    <div class="ejercicio" id="ejercicio4" enunciado="3"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Cree las variables "x1", "x2" y "x3", con los números 3, 7 y 11 y calcule el coseno de su suma.</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta13" class="calculadora" spellcheck="false"><div class="instruccion">var x1=3,<br>    x2=7,<br>    x3=11;<br>print(Math.cos(x1+x2+x3));</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="4" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- ejercicio 4 -->
+
+    <div class="ejercicio" id="ejercicio5" enunciado="2"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Cree las variables "y1", "y2", "y3" y "y4", con los números 2.1, 6.3, 8.5 y 10.2, y calcule el seno hiperbólico de \(\dfrac{y1+y2}{y3+y4}\).</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta17" class="calculadora" spellcheck="false"><div class="instruccion">var y1=2.1,<br>    y2=6.3,<br>    y3=8.5,<br>    y4=10.2;<br>print(Math.sinh((y1+y2)/(y3+y4)));</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="5" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- ejercicio 5 -->
+
+
+
+    <p class="text">Una variable puede recibir igualmente valores de tipo texto, conocidos en programación como cadenas de caracteres o simplemente cadenas (<dfn class="style1">strings</dfn>), por ejemplo, las siguientes variables reciben dos datos de tipo cadena:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">var s1 = "Programación en",<br>    s2 = " JavaScript";<br>print(s1, s2)</div>
+        <div class="resultado"></div>
+    </div>
+    
+    <p class="text">Como han recibido datos de tipo cadena, las variables "s1" y "s2" son de tipo <dfn class="style1">string</dfn> (cadena):</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">print(typeof s1, typeof s2)</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Observe que, para crear un <dfn class="style1">string</dfn>, simplemente se escribe el texto entre comillas (al igual en en C/C++), pero, en JavaScript se pueden emplear indistintamente tanto comillas como apóstrofos (comillas simples). Además, se pueden emplear acentos invertidos <b class="style1">`...`</b>, con los se construyen <dfn class="style1">plantillas literales</dfn>.</p>
+
+    <p class="text">Observe también que, al declarar las variables, la instrucción de asignación ha sido escrita en dos líneas (la instrucción termina recién en el punto y coma de la segunda línea). En JavaScript, los saltos de línea y espacios adicionales, son ignorados por el lenguaje, por lo que se aprovecha esa característica para escribir un código más claro y legible, sin que ello afecte ni a las instrucciones ni a los resultados. Para JavaScript la anterior instrucción es equivalente a la siguiente:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">var s1="Programación en",s2=" JavaScript";print(s1,s2)</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Que es más corta y hace exactamente lo mismo, pero que para los seres humanos es más difícil de leer y comprender.</p>
+    
+    <p class="text">Como se dijo, las variables pueden ser declaradas también con <dfn class="style1">let</dfn> y <dfn class="style1">const</dfn>, que se emplean exactamente igual que <dfn class="style1">var</dfn>, pero son formas más estrictas y por esa razón se emplean, casi exclusivamente, al interior de las funciones (métodos) y módulos. Ni <dfn class="style1">let</dfn> ni <dfn class="style1">const</dfn> permiten crear una variable con el mismo nombre de una variable creada previamente (algo que si permite <dfn class="style1">var</dfn>), por lo que resultan más convenientes al momento de escribir funciones, mientras que <dfn class="style1">var</dfn> es más conveniente cuando se crean variables en la calculadora.</p>
+
+    <p class="text">Las cadenas (strings) tienen varios métodos que permiten manipularlas. Dichos métodos serán presentados y estudiados a medida que se requieran y más formalmente en un capítulo dedicado al tema. Por el momento es suficiente conocer las tres formas en que pueden ser creadas.</p>
+    
+    <p class="text">Con las cadenas se puede emplear el operador de suma (<b class="style1">+</b>) que, en el caso de las cadenas, concatena (une) dos o más cadenas, como se puede ver en los siguientes ejemplos:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">s1+s2</div>
+        <div class="resultado"></div>
+        <div class="instruccion">var s3 = 'Juan Carlos',<br>    s4 = 'Romero Céspedes';<br>s3+' '+ s4</div>
+        <div class="resultado"></div>
+        <div class="instruccion">var s5 = `La raíz cuadrada de 2 es: ${Math.sqrt(2)}`; s5</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Observe que al concatenar los nombres y los apellidos (s3 y s4) se ha añadido un espacio (' ') para evitar que el segundo nombre y el primer apellido queden unidos.</p>
+
+    <p class="text">Observe también que, en la última instrucción, se ha empleado una plantilla literal para calcular y mostrar el resultado. Para crear una plantilla literal se deben emplear acentos invertidos (acentos graves) y la expresión JavaScript se inserta con <b class="style1">${...}</b>. En su interior (entre las llaves) se puede escribir cualquier instrucción JavaScript válida. Las plantillas literales son el equivalente aproximado de la función <dfn class="style1">printf</dfn> de C y al operador <dfn class="style1">cout</dfn> de C++.</p>
+
+    <p class="text">Las cadenas de caracteres son de uso frecuente en programación. La mayor parte de la información que se recibe del usuario y la que se muestra al usuario, está en forma de texto.</p>
+
+    <p class="text">En el siguiente ejemplo y en los ejercicios correspondientes, se emplearán dos funciones (métodos) disponibles en JavaScript (en el objeto Windows) para pedir y mostrar información: <strong class="style1">alert</strong> y <strong class="style1">prompt</strong>.</p>
+
+    <p class="text">La instrucción <b class="style1">alert</b> despliega un cuadro de diálogo con un mensaje correspondiente a la información que se quiere mostrar y un botón <dfn class="style1">Aceptar</dfn>, en el que se debe hacer clic para cerrar el cuadro de diálogo. El cuadro de diálogo se muestra sobre la página.</p>
+
+    <p class="text">Su sintaxis es la siguiente:</p>
+
+    <div class="codigo">alert("mensaje")</div>
+
+    <p class="text">Donde <dfn class="style1">mensaje</dfn> es el texto que aparece en el cuadro de diálogo.</p>
+
+    <p class="text">La instrucción <b class="style1">prompt</b> despliega un cuadro de diálogo donde el usuario puede escribir texto.</p>
+
+    <p class="text">El cuadro de diálogo <dfn class="style1">prompt</dfn> tiene dos botones: <dfn class="style1">Aceptar</dfn> y <dfn class="style1">Cancelar</dfn>. Si el usuario pulsa el botón Aceptar, <dfn class="style1">prompt</dfn> devuelve el texto escrito, si pulsa Cancelar, <dfn class="style1">prompt</dfn> devuelve <dfn class="style1">null</dfn> (nulo).</p>
+
+    <p class="text">Su sintaxis es la siguiente:</p>
+
+    <div class="codigo">variable = prompt("mensaje", "valor por defecto")</div>
+
+    <p class="text">Donde: <dfn class="style1">mensaje</dfn> es el texto que se muestra en el cuadro de diálogo, para orientar al usuario con relación a lo que debe escribir.</p>
+    
+    <p class="text"><dfn class="style1">Valor por defecto</dfn>, es el texto que aparece inicialmente en el campo donde el usuario debe escribir el texto. Este texto sirve de ejemplo para el usuario. Este parámetro puede ser omitido (o ser una cadena vacía: ""), en cuyo caso no aparece ningún texto inicial en el cuadro de diálogo.</p>
+
+    <p class="text">El valor que devuelve esta función es siempre de tipo texto (String), por lo que para transformarla en número (u otro tipo de dato) se debe emplear alguna de las funciones (u operadores) disponibles en el lenguaje. Por ejemplo, para convertir el texto escrito por el usuario en un número, se pueden emplear las funciones: <dfn class="style1">parseFloat</dfn>, <dfn class="style1">parseInt</dfn> y <dfn class="style1">eval</dfn>. Además, la mayoría de las funciones y operadores matemáticos, convierten automáticamente el texto a número cuando así se requiere.</p>   
+
+    <p class="text">Por ejemplo, en las siguientes instrucciones se pide al usuario, con la función <dfn class="style1">prompt</dfn>, que escriba un número. Ese número es guardado en la variable "valor", pero es un texto (no un número). En este caso el texto es convertido automáticamente en número por la función <dfn class="style1">cbrt</dfn>. Luego, se emplea una plantilla literal para convertir el resultado (que es un número) en texto y mostrarla al usuario con <dfn class="style1">alert</dfn>, finalmente se muestra el mismo resultado en la calculadora (evalúe la instrucción, con Shift+Enter, para ver en acción "prompt" y "alert").</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">var valor = prompt("Escriba un número válido:","0");<br>var rcubica = Math.cbrt(valor);<br>alert(`La raíz cúbica de ${valor} es: ${rcubica}`);</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Después de ejecutar las anteriores instrucciones, podrá comprobar que la variable "valor" es de tipo cadena (string), no "undefined" como se muestra en este momento:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">typeof valor</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Si bien muchas de las conversiones de texto a número y viceversa, son manejadas automáticamente por JavaScript, se debe tener siempre en mente que la información escrita por el usuario es siempre texto (aunque el texto represente un número o cualquier otro tipo de dato) y que la información mostrada al usuario es, también, texto.</p>
+
+    <div class="ejercicio" id="ejercicio6" enunciado="2"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Empleando apóstrofos cree las variables "s1" y "s2", con los textos: "Facultad de", "Tecnología", luego concatene s1 y s2, añadiendo un espacio al medio.</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta22" class="calculadora" spellcheck="false"><div class="instruccion">var s1='Facultad de',<br>    s2='Tecnología';<br>s1+' '+s2</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="5" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- ejercicio 6 -->
+
+    <div class="ejercicio" id="ejercicio7" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Empleando una plantilla literal, escriba una instrucción que muestre el texto "El coseno de 6.78 radianes es: ", seguido del valor correspondiente al coseno de 6.78 radianes.</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta25" class="calculadora" spellcheck="false"><div class="instruccion">var s=`El coseno de 6.78 radianes es: ${Math.cos(6.78)}`;s</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="5" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- ejercicio 7 -->
+
+    <div class="ejercicio" id="ejercicio8" enunciado="2"><hr><div class="enunciado"><p class="ejercicio extern"><span class="ejercicio"></span>Escriba las instrucciones para pedir un número, en un prompt, con el mensaje: "Escriba un número válido", calcule con el mismo el exponente del número y muestre el resultado en un alert, con el formato (plantilla literal): "El exponente de (número) es: (resultado)", donde (número) es el número introducido por el usuario y (resultado) es el resultado calculado.</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta34" class="calculadora" spellcheck="false"><div class="instruccion">var num=prompt("Escriba un número válido","0"),<br>    resul=Math.exp(num);<br>alert(`El exponente de ${num} es: ${resul}`);</div><div class="resultado"></div></div><p class="pregunta" id="pregunta35"><span class="pregunta"></span>Ejecutando las instrucciones del anterior inciso para un número igual a 15, el resultado obtenido es: <span class="campo_arrastrar correcta" tabindex="0" data-opciones="3059017.3724721107&amp;@%3009017.3724721107&amp;@%3269017.3724721107&amp;@%3119017.3724721107" onclick="Pregunta.mostrarOpcionesCampo(this)" onkeydown="if (event.key=='Enter' || event.key==' ') {Pregunta.mostrarOpcionesCampo(this); event.preventDefault(); event.stopPropagation();}">3269017.3724721107</span>.</p><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="7" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- ejercicio 8 -->
+
+    <div class="ejercicio" id="ejercicio9" enunciado="2"><hr><div class="enunciado"><p class="ejercicio extern"><span class="ejercicio"></span>Escriba las instrucciones para pedir un número (el radio "r"), en un prompt, con el mensaje: "Escriba un número válido", calcule con el mismo el volumen de una esfera (4/3*πr<sup>3</sup>) y muestre el resultado en un alert, con el formato (plantilla literal): "El volumen de una esfera de radio (número) es: (resultado)", donde (número) es el número introducido por el usuario y (resultado) es el resultado calculado.</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta40" class="calculadora" spellcheck="false"><div class="instruccion">var r =prompt("Escriba un número válido","0"),<br>    res=4/3*Math.PI*r**3;<br>alert(`El volumen de una esfera de radio ${r} es: ${res}`);</div><div class="resultado"></div></div><p class="pregunta" id="pregunta41"><span class="pregunta"></span>Ejecutando las instrucciones del anterior inciso para un número igual a 3, el resultado obtenido es: <span class="campo_arrastrar correcta" tabindex="0" data-opciones="115.73143552923254&amp;@%111.12253552923254&amp;@%112.18393552923254&amp;@%113.09733552923254" onclick="Pregunta.mostrarOpcionesCampo(this)" onkeydown="if (event.key=='Enter' || event.key==' ') {Pregunta.mostrarOpcionesCampo(this); event.preventDefault(); event.stopPropagation();}">113.09733552923254</span>.</p><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="7" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- ejercicio 9 -->
+
+
+    <p class="text">En JavaScript, al igual que en C/C++, se puede trabajar con datos de tipo booleano (datos de tipo lógico):</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">var b1 = true;<br>var b2 = false;<br>var b3 = 34&gt;20;<br>var b4 = 7==6;<br>print(b1, b2, b3, b4);<br>print(typeof b1, typeof b2, typeof b3, typeof b4);</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Como se puede ver en estos ejemplos, en JavaScript, al igual que en C/C++, un tipo booleano sólo puede tener uno de  dos valores <dfn class="style1">true</dfn> (verdadero) y <dfn class="style1">false</dfn> (falso). Las variables que tienen uno de estos valores son variables de tipo <dfn class="style1">boolean</dfn> (variables booleanas).</p>
+
+    <p class="text">JavaScript tiene los mismos operadores relacionales (&gt;, &lt;, &gt;=, &lt;=, ==, !=) y lógicos (&amp;&amp;, ||, !) que C/C++. Existen algunas diferencias que serán estudiadas en un capítulo posterior, pero por el momento es suficiente saber que, en JavaScript, se pueden construir las mismas expresiones lógicas que en C/C++.</p>
+
+    <p class="text">Finalmente, otro tipo de dato de uso frecuente son los arreglos (matrices), más conocidos como arrays (por su denominación en inglés). En JavaScript, los arreglos se declaran simplemente escribiendo sus elementos entre corchetes (separados con comas):</p>
+
+    <div class="calculadora" spellcheck="false"><div class="instruccion">var v1 = [1, 2, 3, 4, 5];<br>var v2 = ["a", "b", "c", "d", "e"];<br>print(v1, v2);<br>print(typeof v1, typeof v2);</div>
+    <div class="resultado"></div>
+    </div>
+
+    <p class="text">En estos ejemplos se han creado dos arreglos "v1" y "v2", el primero con 5 números y el segundo con 5 letras, sin embargo, como se puede ver, al imprimir su tipo se obtiene <dfn class="style1">object</dfn>, no como se esperaría <dfn class="style1">array</dfn>. Esto se debe a que los arreglos son objetos de una clase: de la clase Array (no se trata de un tipo primitivo como <dfn class="style1">number</dfn>). En esos casos, para obtener el tipo de dato, se debe acceder el nombre (name) del objeto constructor:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">print(v1.constructor.name, v2.constructor.name)</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">En JavaScript, los elementos de un arreglo, se manipulan igual que en C/C++: se accede  a ellos por su índice escrito entre corchetes, siendo el primer índice 0. Por ejemplo, en la siguiente instrucción, se calcula la raíz cúbica de la suma del primer, tercer y quinto elementos de "v1":</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">Math.cbrt(v1[0]+v1[2]+v1[4])</div>
+        <div class="resultado"></div>
+    </div>
+    
+    <p class="text">En JavaScript los arreglos son dinámicos, a diferencia de C/C++ donde son estáticos. Esto significa que su tamaño (el número de elementos) puede ser modificado en cualquier momento, lo que es de mucha utilidad cuando se elaboran programas de propósito general. También, un arreglo puede estar conformado por elementos de diferentes tipos y no necesariamente de un solo tipo (como ocurre en C/C++):</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">var v3 = ["uno", 1, "dos", 2, true, false, ["r", "s"], 2.1e34];<br>v3</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Los arreglos en JavaScript tienen a su disposición varios métodos, algunos de los cuales serán introducidos a medida que se requieran, mientras que el resto serán estudiados en un capítulo dedicado a los mismos. Por el momento es suficiente saber como se declaran (crean) y como se utilizan para realizar operaciones simples.</p>
+
+    <div class="ejercicio" id="ejercicio10" enunciado="1"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Cree cuatro variables booleanas con los valores verdadero (true), falso (false), el resultado de 15 diferente de 14 y el resultado de 12 es igual a 12, imprima (con print) sus valores e imprima (con print) sus tipos.</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta43" class="calculadora" spellcheck="false"><div class="instruccion">var a=true ,<br>    b = false,<br>    c=15!=14,<br>    d=12==12;<br>print(a,b,c,d);<br>print(typeof a,typeof b,typeof c,typeof d)</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="6" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- ejercicio 10 -->
+
+    <div class="ejercicio" id="ejercicio11" enunciado="1"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Cree una variable Array con los elementos: 1, 5, 10, 16, 21, 34 y calcule y muestre (con print) la suma del primer y segundo elementos, calcule (y muestre con print) la hipotenusa (hypot) del tercer y cuarto elementos y calcule (y muestre con print) el exponente del la suma del quinto y sexto elementos.</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta48" class="calculadora" spellcheck="false"><div class="instruccion">var array=[1,5,10,16,21,34];<br>print(1+5);<br>print(Math.hypot(10,16));<br>print(Math.exp(21+34));</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="8" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- ejercicio 11 -->
+
+
+
+
+    <h2 class="text">Clases y Objetos</h2>
+
+    <p class="text">Para comprender los tipos de propiedades y métodos es necesario comprender la diferencia que existe, en la programación orientada a objetos (POO), entre una <dfn class="style1">clase</dfn> y un <dfn class="style1">objeto</dfn>.</p>
+
+    <p class="text">Las <dfn class="style1">clases</dfn> son un tipo especial de objetos que permiten crear otros objetos. Son como fábricas que producen, cada una de ellas, un determinado tipo de objeto. Son conocidas también como <dfn class="style1">Objetos Constructores</dfn>.</p>
+
+    <p class="text">Un <dfn class="style1">objeto</dfn> es el producto (la implementación) de una clase. Cada objeto tiene su propio conjunto de datos (su estado) que lo diferencia de los otros objetos de la misma clase.</p>
+    
+    <p class="text">En una <dfn class="style1">clase</dfn> se definen todos los métodos y propiedades que tendrán los objetos de esa clase, pero no sus valores. Los valores se asignan a cada objeto al momento crearlos.</p>
+
+    <p class="text">Todos los objetos creados a partir de una misma clase comparten el mismo conjunto de métodos, pero un método solo puede acceder a las propiedades del objeto desde el cual es llamado.</p>
+
+    <div class="ejercicio" id="ejercicio12" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Seleccione las afirmaciones correctas:</p></div><p class="pregunta"><span class="pregunta"></span>Con relación a las clases y objetos:</p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta52" id="opcion132" checked=""><span class="opcionMultiple"></span><label for="opcion132">Los valores (las propiedades) de un objeto son asignadas al momento de crearlos.</label></p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta52" id="opcion128" checked=""><span class="opcionMultiple"></span><label for="opcion128">Las clases se conocen también como objetos constructores.</label></p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta52" id="opcion127"><span class="opcionMultiple"></span><label for="opcion127">Las clases son como fábricas que producen propiedades de esa clase.</label></p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta52" id="opcion124"><span class="opcionMultiple"></span><label for="opcion124">Una clase es el producto, la implementación, de un objeto.</label></p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta52" id="opcion126"><span class="opcionMultiple"></span><label for="opcion126">Las clases son como fábricas que producen métodos de esa clase.</label></p><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="4" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- ejercicio 12 -->
+
+
+
+
+    <h2 class="text">Propiedades y métodos estáticos</h2>
+
+    <p class="text">Existen dos tipos de propiedades y métodos, las propiedades y métodos estáticos y las propiedades y métodos dinámicos. En esta sección se estudian las características más relevantes de las propiedades y métodos estáticos.</p>
+
+    <p class="text">Desde el punto de vista de la programación orientada a objetos (POO), <dfn class="style1">las propiedades estáticas no son propiedades propiamente</dfn> porque sólo pertenecen a la clase (al objeto constructor), no a los objeto que se crean a partir de esa clase.</p>
+
+    <p class="text">Igualmente, desde el punto de vista de la POO, <dfn class="style1">los métodos estáticos no son métodos propiamente</dfn> porque no pueden ser llamados desde los objetos creados a partir de la clase, sino únicamente desde la clase (desde el objeto constructor). Además, estos métodos no tienen acceso directo ni a las propiedades de los objetos ni a las propiedades de la clase.</p>
+    
+    <p class="text">Las propiedades y método estáticos son simplemente variables y funciones estándar, solo que han sido declaradas al interior de una clase.</p>
+
+    <p class="text">Los objetos que sólo constan de propiedades y métodos estáticos, como es el caso del objeto <b>Math</b>, se denominan <dfn class="style1">objetos literales</dfn> y son equivalentes a los espacios de nombres de C++.</p>
+
+    <p class="text">En general, para acceder a las propiedades y métodos de cualquier objeto (literal, instancia o clase) se debe escribir el nombre del objeto un punto y el nombre de la propiedad o método al que se quiere acceder.</p>
+
+    <p class="text">Por ejemplo, para determinar si los números 34.56 y 754 son enteros, empleando el método estático <strong class="style1">isInteger</strong> de la clase <dfn class="style1">Number</dfn>, se escribe:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">Number.isInteger(34.56)</div>
+        <div class="resultado"></div>
+        <div class="instruccion">Number.isInteger(734)</div>
+        <div class="resultado"></div>
+    </div>
+    <br>
+
+    <div class="ejercicio" id="ejercicio13" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Seleccione las afirmaciones correctas:</p></div><p class="pregunta"><span class="pregunta"></span>Con relación a las propiedades y métodos estáticos:</p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta53" id="opcion137"><span class="opcionMultiple"></span><label for="opcion137">Las propiedades estáticas pertenecen a los objetos de la clase en base a la cual son creados.</label></p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta53" id="opcion148"><span class="opcionMultiple"></span><label for="opcion148">Para acceder a las propiedades de un objeto, se escribe el nombre de la propiedad, un punto y el nombre del objeto.</label></p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta53" id="opcion139" checked=""><span class="opcionMultiple"></span><label for="opcion139">Los métodos estáticos son llamados desde la clase.</label></p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta53" id="opcion138" checked=""><span class="opcionMultiple"></span><label for="opcion138">Los métodos estáticos son llamados desde el objeto constructor.</label></p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta53" id="opcion147" checked=""><span class="opcionMultiple"></span><label for="opcion147">Para acceder a las propiedades de un objeto, se escribe el nombre del objeto, un punto y el nombre de la propiedad.</label></p><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="4" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- ejercicio 13 -->
+    <div class="ejercicio" id="ejercicio14" enunciado="2"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Determine si el número 123×10<sup>12</sup> es o no un número finito, empleando el método estático "isFinite" de la clase "Number".</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta56" class="calculadora" spellcheck="false"><div class="instruccion">Number.isFinite(123e12)</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="4" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- ejercicio 14 -->
+
+
+
+
+    <h2 class="text">Propiedades y métodos dinámicos</h2>
+
+    <p class="text">Las propiedades y métodos de los objetos creados a partir de una clase, son dinámicos: los valores de las propiedades son exclusivos de cada uno de los objetos (de las instancias) y los métodos de la clase tienen acceso directo a las propiedades de los objetos desde los cuales son llamados.</p>
+
+    <p class="text">Es importante comprender que prácticamente todos los elementos en JavaScript son objetos (o son convertidos automáticamente en objetos cuando así se requiere). Los números no son la excepción y aunque casi siempre son creados como valores primitivos (escribiendo directamente el número) todos ellos pueden invocar a los métodos dinámicos de la clase <dfn class="style1">Number</dfn>:</p>
+
+    <p class="text">Por ejemplo, para redondear el resultado de calcular la raíz cuadrada de 3.68, al cuarto dígito después del punto, se puede llamar (desde el resultado, que es un número) al método <dfn class="style1">toFixed</dfn>:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">var r = Math.sqrt(3.68);<br>r.toFixed(4)</div>
+        <div class="resultado"></div>
+    </div>
+    
+    <p class="text">El método puede ser llamado, igualmente, directamente desde la función que devuelve el resultado (sin necesidad de emplear una variable):</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">Math.sqrt(3.68).toFixed(4)</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Como se puede ver, el resultado devuelto por <dfn class="style1">toFixed</dfn> es una cadena (está encerrada entre comillas). Para convertir el resultado en un número se puede emplear el método estático:  <strong class="style1">parseFloat</strong>:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">Number.parseFloat(Math.sqrt(3.68).toFixed(4))</div>
+        <div class="resultado"></div>
+    </div>
+    
+    <p class="text">Igualmente, si se multiplica el número por 1, el texto es convertido en un número:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">Math.sqrt(3.68).toFixed(4)*1</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Cuando se llama a un método dinámico de la clase <dfn class="style1">Number</dfn> desde un entero literal, se debe dejar un espacio en blanco entre el número y el punto que precede al nombre del método, para que JavaScript no confunda ese punto, con un punto decimal. Por ejemplo, en la siguiente instrucción se muestra el número 732340, en notación exponencial, llamando al método dinámico <dfn class="style1">toExponential</dfn>:</p>
+
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">732340 .toExponential()</div>
+        <div class="resultado"></div>
+    </div>
+
+    <p class="text">Sin embargo, es más práctico y más claro encerrar el número literal entre paréntesis:</p>
+    
+    <div class="calculadora" spellcheck="false">
+        <div class="instruccion">(732340).toExponential()</div>
+        <div class="resultado"></div>
+    </div>
+    <br>
+
+    <div class="ejercicio" id="ejercicio15" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span></p></div><p class="pregunta"><span class="pregunta"></span>Seleccione la opción correcta:</p><p class="opcionSimple"><input type="radio" name="pregunta59" id="pregunta59_8"><span class="opcionSimple"></span><label for="pregunta59_8">Las propiedades dinámicas son exclusivas de un método.</label></p><p class="opcionSimple"><input type="radio" name="pregunta59" id="pregunta59_2"><span class="opcionSimple"></span><label for="pregunta59_2">Las propiedades de un objeto constructor son dinámicas.</label></p><p class="opcionSimple"><input type="radio" name="pregunta59" id="pregunta59_3"><span class="opcionSimple"></span><label for="pregunta59_3">Las propiedades de un objeto, creado a partir de una clase, son estáticas.</label></p><p class="opcionSimple"><input type="radio" name="pregunta59" id="pregunta59_7"><span class="opcionSimple"></span><label for="pregunta59_7">Las propiedades dinámicas son variables estándar.</label></p><p class="opcionSimple correcta"><input type="radio" name="pregunta59" id="pregunta59_4" checked=""><span class="opcionSimple"></span><label for="pregunta59_4">Las propiedades dinámicas son exclusivas de un objeto.</label></p><p class="pregunta"><span class="pregunta"></span>Seleccione la opción correcta:</p><p class="opcionSimple correcta"><input type="radio" name="pregunta60" id="pregunta60_1" checked=""><span class="opcionSimple"></span><label for="pregunta60_1">Los métodos dinámicos tienen acceso directo a las propiedades del objeto.</label></p><p class="opcionSimple"><input type="radio" name="pregunta60" id="pregunta60_4"><span class="opcionSimple"></span><label for="pregunta60_4">Las propiedades dinámicas tienen acceso directo a los métodos de la clase.</label></p><p class="opcionSimple"><input type="radio" name="pregunta60" id="pregunta60_7"><span class="opcionSimple"></span><label for="pregunta60_7">Los métodos dinámicos tienen acceso a las propiedades de la clase.</label></p><p class="opcionSimple"><input type="radio" name="pregunta60" id="pregunta60_6"><span class="opcionSimple"></span><label for="pregunta60_6">Una clase puede llamar a cualquiera de los métodos del objeto.</label></p><p class="opcionSimple"><input type="radio" name="pregunta60" id="pregunta60_2"><span class="opcionSimple"></span><label for="pregunta60_2">Los objetos de una clase, pueden llamar a cualquiera de las propiedades de la clase.</label></p><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="6" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- ejercicio 15 -->
+    <div class="ejercicio" id="ejercicio16" enunciado="4"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Muestre el resultado de calcular el la raíz cúbica de -34, mostrando el resultado con 9 dígito de precisión, empleando el método dinámico "precision" de la clase "Number".</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta65" class="calculadora" spellcheck="false"><div class="instruccion">Math.cbrt(-34).precision(9)</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="4" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- ejercicio 16 -->
+    <div class="ejercicio" id="ejercicio17" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Cree un array con los elementos "Java", 12, 15, true, 4e-9 y "Ruby" y obtenga sú número de elementos, empleando la propiedad dinámica "length", de la clase Array.</p></div><p class="pregunta"><span class="pregunta"></span></p><div id="pregunta66" class="calculadora" spellcheck="false"><div class="instruccion">var array=["Java", 12, 15, true, 4e-9 , "Ruby"];<br>array.length</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="4" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- ejercicio 17 -->
+
+
+
+    
+    <p class="text"></p>
+
+
+
+    <div id="generarPrueba"><br><hr><label class="lnotacapitulo">Nota del capítulo: </label><input type="text" id="notaCapitulo" disabled="disabled" class="itnotacapitulo"><br><br><button id="btGenerarPrueba" style="visibility: visible;" onclick="capitulo.registrarCapitulo()">Iniciar defensa</button><button id="btEmplearBono" style="margin-left:1.1rem;width:9.686rem;display:none;" onclick="capitulo.emplearBono()">Emplear Bono</button><br><br></div>
+
+<p style="font-size: 0.9em;text-align:right;color: #0000ff2e;font-weight:bolder;position:fixed;top:-15px;right:20px;z-index:15;user-select:none;">Hernan G. Peñaranda V.</p><p style="font-size: 0.9em;text-align:right;color: #0000ff2e;font-weight:bolder;position:fixed;top:-15px;right:20px;z-index:15;user-select:none;">Hernan G. Peñaranda V.</p></div>
+
+<span id="dato" style="display:none;">KqbJCJ0n938lCZ0oDIGpDIqrEJKu934tE30aE3aaE3aaCJ0m930aTpP8CKC0</span>
+<span id="reg" style="display:none;" data-scroll-y="14512">CJ4xCZ0nC3inCJ0mEpGmC30nC3ipC30nC30xCp0nCJ0mEp4nC30mC3ipC30nEpCmC34xCZ0nC30mEp8mCJ0mC3inCJinCJipC30nC30xCJ4xDJ0mC30nEp4nC300</span>
+
+
+
+
+<div id="divDialogo" style="display: none;"><div onfocus="document.querySelector('#divDialogo input').focus();"><div>Carnet universitario</div><div>Escriba el número de su carnet universitario, verificando que el guión haya sido correctamente insertado.</div><input type="text" onkeydown="return Capitulo.divDialogo.funKeydown(event)" onkeyup="Capitulo.divDialogo.funKeyup(event)"><div><button onclick="Capitulo.divDialogo.funClick('aceptar');">Aceptar</button><button style="margin-left:35px;" onclick="Capitulo.divDialogo.funClick('cancelar');">Cancelar</button></div></div></div></body>

@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<head>
+
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Language" content="es">
+
+  <title>35-5958 capítulo 4</title>
+
+    <!-- Librería y hoja de estilos KATEX  -->
+    <link rel="stylesheet" href="https://cursosabiertos.usfx.bo/materias/librerias/katex/katex.min.css">
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/katex/katex.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/katex/contrib/auto-render.min.js"></script>
+
+    <!-- Librerías y hojas de estilo CodeMirror -->
+    <link rel="stylesheet" href="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/lib/codemirror.min.css">
+    <link rel="stylesheet" href="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/theme/mdn-like.css">
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/lib/codemirror.min.js"></script>
+    <link rel="stylesheet" href="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/fold/foldgutter.min.css">
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/fold/foldcode.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/fold/brace-fold.min.js"></script>
+    <link rel="stylesheet" href="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/dialog/dialog.min.css">
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/dialog/dialog.min.js"></script>
+    <link rel="stylesheet" href="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/hint/show-hint.min.css">
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/hint/show-hint.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/hint/javascript-hint.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/search/searchcursor.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/search/search.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/edit/matchbrackets.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/edit/closebrackets.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/comment/comment.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/addon/wrap/hardwrap.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/mode/javascript/javascript.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/mode/css/css.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/mode/xml/xml.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/mode/markdown/markdown.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/mode/htmlmixed/htmlmixed.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/codemirror/keymap/sublime.min.js"></script>
+
+    <!-- Librería Plotly -->
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script><style id="plotly.js-style-global"></style>
+
+    <!-- Librerías y hojas de estilo function-plot -->
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/function-plot/site/js/vendor/d3.min.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/function-plot/dist/function-plot.js"></script>
+    
+    <!-- Librería quantities -->
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/quantities/quantities.min.js"></script>
+
+    <!-- Librería GoJs para la creación de diagramas de flujo -->
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/gojs/release/go.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/flowchart_gojs.js"></script>
+
+    <!-- Librerías matemáticas propias -->
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/math.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/number.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/array.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/string.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/cplx.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/function.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/object.js"></script>
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/prq.js"></script>
+
+    <!-- Librería y hoja de estilos propias para la creación y manejo de la calculadora  -->
+    <link rel="stylesheet" href="https://cursosabiertos.usfx.bo/materias/librerias/src/cjs.css">
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/cjs.js"></script>
+
+    <!-- Librería y hoja de estilos propias para la creación y manejo de los capítulos -->
+    <link rel="stylesheet" href="https://cursosabiertos.usfx.bo/materias/librerias/src/texto.css">
+    <script src="https://cursosabiertos.usfx.bo/materias/librerias/src/texto.js"></script>
+
+   <!-- Librería del capítulo actual -->
+    <script src="https://cursosabiertos.usfx.bo/materias/sis101/capitulos/capitulo4/files/capitulo4.js"></script>
+
+    <!-- Fuentes empleadas en el capítulo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@300;400;500;600;700;800&amp;family=Roboto+Mono&amp;display=swap" rel="stylesheet">
+
+    <script>
+        function katexRender() {
+            renderMathInElement(document.getElementById("capitulo"));
+        }
+        document.addEventListener("DOMContentLoaded", katexRender);
+        window.onerror = function(msg, url, lineNo, columnNo, error) {
+            __error__ = msg;
+        };
+        window.onload = function(){
+            capitulo.iniciar();
+        };
+    </script>
+
+<style></style></head>
+
+<body class="text">  
+
+
+<div id="capitulo">
+
+  <button id="btGuardar" style="z-index:15;" onclick="savePage()">Guardar</button>
+
+  <h1 class="text" onclick="alerta(capitulo.idPagina,'')" style="cursor: pointer;">Métodos condicionales 1</h1>
+
+  <p class="text">En este capítulo se repasan los operadores relacionales, los operadores lógicos, las estructuras condicionales y se emplean en la resolución de problemas que implican la toma de decisiones. Las soluciones se implementan empleando las clases de la programación orientada a objetos.</p>
+
+  <h2 class="text">Operadores relacionales</h2>
+
+  <p class="text">Los operadores relacionales son empleados en la escritura de condiciones en programación. <i class="style1">Una condición es toda sentencia de la cual se puede determinar su veracidad (true) o falsedad (false)</i>.</p>
+
+  <p class="text">Los <dfn class="style1">operadores relacionales </dfn> comparan dos valores (escritos a ambos lados del operador) y devuelven siempre un valor booleano (true o false). JavaScript cuenta con los siguientes operadores relacionales:</p>
+
+  <div class="table borderAll">
+      <table align="center" style="width:318px;">
+          <caption>Operadores Relacionales</caption>
+          <tbody><tr><th style="width:100px">Operador</th><th>Descripción</th></tr>
+          <tr><td class="center"><dfn>==</dfn></td><td>Igual a</td></tr>
+          <tr><td class="center"><dfn>===</dfn></td><td>Igual y del mismo tipo que</td></tr>
+          <tr><td class="center"><dfn><span style="font-style:normal">!</span>=</dfn></td><td>Diferente de</td></tr>
+          <tr><td class="center"><dfn><span style="font-style:normal;">!==</span></dfn></td><td>Diferente o de otro tipo que</td></tr>
+          <tr><td class="center"><dfn>&gt;</dfn></td><td>Mayor a</td></tr>
+          <tr><td class="center"><dfn>&lt;</dfn></td><td>Menor a</td></tr>
+          <tr><td class="center"><dfn>&gt;=</dfn></td><td>Mayor o igual a</td></tr>
+          <tr><td class="center"><dfn>&lt;=</dfn></td><td>Menor o igual a</td></tr>
+      </tbody></table>
+  </div>
+
+  <p class="text">Que tienen la misma sintaxis y semántica que en C/C++, sólo que, por defecto, JavaScript realiza automáticamente las conversiones de tipos que sean necesarias, antes de proceder a comparar los valores.</p>
+
+  <p class="text">Por ejemplo, se pueden comparar texto con números:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">"50.34"&gt;5.554</div>
+      <div class="resultado"></div>
+      <div class="instruccion">30.45&lt;"3.43"</div>
+      <div class="resultado"></div>
+      <div class="instruccion">12&gt;="15"</div>
+      <div class="resultado"></div>
+      <div class="instruccion">"23"&lt;=64</div>
+      <div class="resultado"></div>
+      <div class="instruccion">77.2=="77.2"</div>
+      <div class="resultado"></div>
+  </div>
+
+  <p class="text">En estas comparaciones, JavaScript, convierte primero el texto en números y luego compara los valores convertidos. No obstante, no es una buena práctica de programación combinar diferentes tipos de datos en una expresión, por lo que se aconseja no emplear esta forma frecuentemente.</p>
+
+  <p class="text">La diferencia entre los operadores <b class="style1">==</b> y <b class="style1">!=</b> y los operadores <b class="style1">===</b> y <b class="style1">!==</b>, radica en que los últimos no realizan ningun tipo de conversión, lo que es más seguro desde el punto de vista de programación, razón por la cual se recomienda su uso.</p>
+
+  <p class="text">Por ejemplo, en las siguientes comparaciones, se obtienen resultados distintos con los dos tipos de operadores:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">"23" == 23</div>
+      <div class="resultado"></div>
+      <div class="instruccion">"23" === 23</div>
+      <div class="resultado"></div>
+      <div class="instruccion">"68.5" != 68.5</div>
+      <div class="resultado"></div>
+      <div class="instruccion">"68.5" !== 68.5</div>
+      <div class="resultado"></div>
+  </div>
+  <br>
+
+<div class="ejercicio" id="ejercicio1" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Marque únicamente las afirmaciones correctas.</p></div><p class="pregunta"><span class="pregunta"></span>Con relación a los operadores relaciones:</p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta1" id="opcion17"><span class="opcionMultiple"></span><label for="opcion17">El resultado de la expresión: 7&gt;3, es false.</label></p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta1" id="opcion21"><span class="opcionMultiple"></span><label for="opcion21">El resultado de la expresión: 9&lt;7, es true.</label></p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta1" id="opcion19"><span class="opcionMultiple"></span><label for="opcion19">El resultado de la expresión: 6&gt;9, es true.</label></p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta1" id="opcion12" checked=""><span class="opcionMultiple"></span><label for="opcion12">El resultado de la expresión: "4.56"===4.56, es false.</label></p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta1" id="opcion8" checked=""><span class="opcionMultiple"></span><label for="opcion8">El resultado de la expresión: "4.56"==4.56, es true.</label></p><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="5" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 1 -->
+
+
+  <h2 class="text">Operadores lógicos</h2>
+
+  <p class="text">Los operadores lógicos comparan valores booleanos (o expresiones que pueden ser convertidas o interpretadas como booleanos). Conjuntamente los operadores relacionales, permiten escribir expresiones lógicas complejas.</p>
+
+  <p class="text">JavaScript cuenta con los siguientes operadores lógicos:</p>
+
+  <div class="table borderAll">
+      <table align="center" style="width:220px;">
+          <caption>Operadores Lógicos</caption>
+          <tbody><tr><th style="width:100px;">Operador</th><th>Descripción</th></tr>
+          <tr><td class="center"><dfn><span style="font-style:normal;">!</span></dfn></td><td>Negación</td></tr>
+          <tr><td class="center"><dfn><span style="font-style:normal;">&amp;&amp;</span></dfn></td><td>Y lógico</td></tr>
+          <tr><td class="center"><dfn><span style="font-style:normal;">||</span></dfn></td><td>O lógico</td></tr>
+      </tbody></table>
+  </div>
+
+  <p class="text">Estos operadores tienen la misma sintaxis y semántica que en C/C++, así, el operador de negación: <b class="style1">!</b>, cambia el valor booleano de verdadero a falso y viceversa. El operador "Y": <b class="style1">&amp;&amp;</b>, devuelve verdadero sólo si los dos valores que compara son verdaderos, en cualquier otro caso devuelve falso. El operador "O" lógico: <b class="style1">||</b>, devuelve falso sólo si los dos valores que compara son falsos, en cualquier otro caso devuelve verdadero.</p>
+
+<p class="text">JavaScript interpreta como valores falsos: el cero (<b class="style1">0</b>), el texto vacío (<b class="style1">""</b>), el valor nulo (<b class="style1">null</b>) y el valor <b class="style1">undefined</b> e interpreta como verdaderos cualquier texto no vacío y cualquier valor no nulo o indefinido.</p>
+
+  <p class="text">Por ejemplo, las siguientes instrucciones devuelven la negación de algunos de estos valores:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">!""</div>
+      <div class="resultado"></div>
+      <div class="instruccion">!"cadena"</div>
+      <div class="resultado"></div>
+      <div class="instruccion">!undefined</div>
+      <div class="resultado"></div>
+      <div class="instruccion">!null</div>
+      <div class="resultado"></div>
+      <div class="instruccion">!54.23</div>
+      <div class="resultado"></div>
+  </div>
+  <br>
+
+<div class="ejercicio" id="ejercicio2" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Marque únicamente las afirmaciones correctas.</p></div><p class="pregunta"><span class="pregunta"></span>Con relación al operador lógicos:</p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta2" id="opcion38" checked=""><span class="opcionMultiple"></span><label for="opcion38">La expresión 6&gt;=6 || 4&lt;=7, devuelve true.</label></p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta2" id="opcion33" checked=""><span class="opcionMultiple"></span><label for="opcion33">La expresión true &amp;&amp; false, devuelve false.</label></p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta2" id="opcion28" checked=""><span class="opcionMultiple"></span><label for="opcion28">El operador <b class="style1">!</b> cambia el valor que precede de verdadero a falso y viceversa.</label></p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta2" id="opcion37"><span class="opcionMultiple"></span><label for="opcion37">La expresión false || false, devuelve true.</label></p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta2" id="opcion35"><span class="opcionMultiple"></span><label for="opcion35">La expresión 5===5 &amp;&amp; !(4===7), devuelve false.</label></p><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="5" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 2 -->
+
+
+
+
+  <h2 class="text">Evaluación en corto circuito</h2>
+
+  <p class="text">En JavaScript, al igual que en la mayoría de los lenguajes de programación, los operadores lógicos <b class="style1">||</b> e <b class="style1">&amp;&amp;</b> se evalúan en <i class="style1">cortocircuito</i>, esto es, si con el primer valor se puede determinar, sin lugar a dudas, el resultado de la expresión, entonces el resultado es devuelto directamente, sin evaluar (sin tomar en cuenta) el valor restante.</p>
+
+  <p class="text">En el caso del operador <b class="style1">&amp;&amp;</b>, se sabe que el resultado es falso si el primer valor es falso (porque falso &amp;&amp; cualquier otro valor es siempre falso). En el caso del operador <b class="style1">||</b>, se sabe que el resultado es verdadero si el primer valor es verdadero (porque verdadero || cualquier otro valor es siempre verdadero). Tal como se puede comprobar en los siguientes ejemplos, donde, aunque los segundos valores son en realidad erróneos (son variables y/o funciones inexistentes) no generan ningún error, porque el resultado de las expresiones se determinan directamente en base al primer primer término:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">false &amp;&amp; cos(3.2)</div>
+      <div class="resultado"></div>
+      <div class="instruccion">false &amp;&amp; miVariable</div>
+      <div class="resultado"></div>
+      <div class="instruccion">true || tangente(6.43)</div>
+      <div class="resultado"></div>
+      <div class="instruccion">true || otraVariable</div>
+      <div class="resultado"></div>
+  </div>
+
+  <p class="text">A diferencia de C/C++, en JavaScript, el resultado de un operador lógico no siempre es un valor booleano (true/false) sino el valor con el cual se determina la veracidad o falsedad de la expresión.</p>
+
+<p class="text">Así, el operador "Y" (<b class="style1">&amp;&amp;</b>) devuelve el primer término, si el mismo equivale a falso y el segundo en caso contrario, mientras que el operador "O" (<b class="style1">||</b>) devuelve el primer término si es equivalente a verdadero y el segundo en caso contrario. Tal como se puede ver en los siguientes ejemplos:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">"" &amp;&amp; 3 &gt; 2</div>
+      <div class="resultado"></div>
+      <div class="instruccion">undefined &amp;&amp; true</div>
+      <div class="resultado"></div>
+      <div class="instruccion">null &amp;&amp; "Hola"</div>
+      <div class="resultado"></div>
+      <div class="instruccion">Math.sin(0) &amp;&amp; Math.cos(5.32)</div>
+      <div class="resultado"></div>
+      <div class="instruccion">Math.cos(0) || true</div>
+      <div class="resultado"></div>
+      <div class="instruccion">"JavaScript" || false</div>
+      <div class="resultado"></div>
+      <div class="instruccion">"Aceptado" || "Rechazado"</div>
+      <div class="resultado"></div>
+      <div class="instruccion">Math.sqrt(25) || Math.cbrt(27)</div>
+      <div class="resultado"></div>
+  </div>
+
+  <p class="text">Y las siguientes devuelven el segundo valor, pues con el primero no es posible determinar la veracidad o falsedad de la expresión:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">true &amp;&amp; "Resultado"</div>
+      <div class="resultado"></div>
+      <div class="instruccion">"Primero" &amp;&amp; "Segundo"</div>
+      <div class="resultado"></div>
+      <div class="instruccion">1 &amp;&amp; Math.sin(5.3)</div>
+      <div class="resultado"></div>
+      <div class="instruccion">false || "Resultado"</div>
+      <div class="resultado"></div>
+      <div class="instruccion">undefined || "Valor por defecto"</div>
+      <div class="resultado"></div>
+      <div class="instruccion">"" || "Rechazado"</div>
+      <div class="resultado"></div>
+      <div class="instruccion">0 || 2**5</div>
+      <div class="resultado"></div>
+      <div class="instruccion">45&lt;23 || Math.sqrt(2)</div>
+      <div class="resultado"></div>
+  </div>
+  <br>
+
+<div class="ejercicio" id="ejercicio3" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Marque únicamente las afirmaciones correctas.</p></div><p class="pregunta"><span class="pregunta"></span>Con relación a la evaluación en corto circuito y los resultados no booleanos:</p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta3" id="opcion52" checked=""><span class="opcionMultiple"></span><label for="opcion52">La expresión "" &amp;&amp; 2&gt;5 devuelve "".</label></p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta3" id="opcion56" checked=""><span class="opcionMultiple"></span><label for="opcion56">La expresión "uno" &amp;&amp; "dos", devuelve "dos".</label></p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta3" id="opcion48" checked=""><span class="opcionMultiple"></span><label for="opcion48">La expresión !("7"!==7) &amp;&amp; undefined devuelve false.</label></p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta3" id="opcion44" checked=""><span class="opcionMultiple"></span><label for="opcion44">La expresión !null || una_variable, devuelve true.</label></p><p class="opcionMultiple correcta"><input type="checkbox" name="pregunta3" id="opcion60" checked=""><span class="opcionMultiple"></span><label for="opcion60">La expresión "uno" || "dos", devuelve "uno".</label></p><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="6" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 3 -->
+<div class="ejercicio" id="ejercicio4" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span></p></div><p class="pregunta" id="pregunta4"><span class="pregunta"></span>Escriba la expresión relacional que es verdadera cuando el número "n" es negativo: <span class="campo_literal correcta" tabindex="0" contenteditable="true">n&lt;0</span>.</p><p class="pregunta" id="pregunta5"><span class="pregunta"></span>Si la expresión relacional n&lt;0 es true, se sabe que "n" es n<span class="campo_literal correcta" tabindex="0" contenteditable="true">egativo</span>.</p><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="4" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 4 -->
+<div class="ejercicio" id="ejercicio5" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span></p></div><p class="pregunta" id="pregunta6"><span class="pregunta"></span>Un número es entero si el residuo de su división entre 1 es 0, escriba la expresión relacional que devuelve true cuando el número "n" es entero: <span class="campo_literal correcta" tabindex="0" contenteditable="true">n%1==0</span>.</p><p class="pregunta" id="pregunta7"><span class="pregunta"></span>Si la expresión relacional n%1!==0, es true, se sabe que "n" no es e<span class="campo_literal correcta" tabindex="0" contenteditable="true">ntero</span>.</p><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="5" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 5 -->
+<div class="ejercicio" id="ejercicio6" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span></p></div><p class="pregunta" id="pregunta8"><span class="pregunta"></span>Un número es real y positivo, si el residuo de su división entre 1 no es 0 y es mayor a 0. Escriba la expresión lógica que devuelve true cuando el número "n" es real y positivo: <span class="campo_literal correcta" tabindex="0" contenteditable="true">n%1!==0 &amp;&amp; n&gt;0</span>.</p><p class="pregunta" id="pregunta9"><span class="pregunta"></span>Si la expresión lógica n%1===0 &amp;&amp; n&gt;0 es true, se sabe que "n" es un número n<span class="campo_literal correcta" tabindex="0" contenteditable="true">atural</span>.</p><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="5" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 6 -->
+<div class="ejercicio" id="ejercicio7" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span></p></div><p class="pregunta" id="pregunta10"><span class="pregunta"></span>Escriba la expresión relacional que es verdadera cuando la cadena "s" es "cancelar": <span class="campo_literal correcta" tabindex="0" contenteditable="true">s=="cancelar"</span>.</p><p class="pregunta" id="pregunta11"><span class="pregunta"></span>Si la expresión relacional s!=="aceptar" es true, se sabe que el valor de "s" no es: "<span class="campo_literal correcta" tabindex="0" contenteditable="true">aceptar</span>".</p><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="5" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 7 -->
+
+
+  <h2 class="text">Clases</h2>
+
+  <p class="text">Como se dijo previamente, las clases son los planos en base a los cuales se construyen los objetos o las industrias que fabrican los objetos (instancias de la clase).</p>
+
+  <p class="text">En JavaScript, una clase puede ser creada en diferentes formas, sin embargo, formalmente, se crea empleando la palabra reservada <b class="style1">class</b>, de acuerdo a la siguiente sintaxis:</p>
+
+  <div class="codigo">class nombre_de_la_clase {<br>  ...<br>  constructor(...) {<br>      <br>  }<br>  ...<br>  métodos getter y setter (dinámicos y estáticos)<br>  ...<br>  propiedades y métodos dinámicos (públicos y privados)<br>  ...<br>  propiedades y métodos estáticos (públicos y privados)<br>  ...<br>  bloques de inicialización estáticos<br>  ...<br>}</div>
+
+  <p class="text">Todos los elementos de una clase (los elementos mostrados en la sintaxis) son opcionales. Así, es posible crear una clase sin ningún elemento (una clase vacía):</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">class Vacio {<br>};</div>
+      <div class="resultado"></div>
+  </div>
+
+  <p class="text">Y, aunque es una clase vacía, se pueden crear objetos (instancias) de esa clase.</p>
+  
+  <p class="text">Para crear un objeto (una instancia) de una clase se emplea la palabra reservada <b class="style1">new</b>, de acuerdo a la siguientes sintaxis:</p>
+
+  <div class="codigo"><br>var|let|const variable_objeto = new nombre_de_la_clase(valores_iniciales);<br></div>
+
+  <p class="text">Así, para crear un objeto ('obj1') de la clase <dfn class="style1">Vacio</dfn> se escribe:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">var obj1 = new Vacio();<br>obj1</div>
+      <div class="resultado"></div>
+  </div>
+
+  <p class="text">Como se puede ver, en JavaScript un objeto se representa por llaves. Como en este caso "obj1" es un objeto vacío, las llaves están vacías.</p>
+
+  <p class="text">Cada uno de los objetos que se crean a partir de una clase son únicos, aunque tengan los mismos datos, así por ejemplo, si se crea otro objeto vacío:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">var obj2 = new Vacio();<br>obj2</div>
+      <div class="resultado"></div>
+  </div>
+
+  <p class="text">Y se compara con el objeto creado previamente:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">obj1 == obj2</div>
+      <div class="resultado"></div>
+  </div>
+
+  <p class="text">El resultado es falso, porque aunque ambos son objetos vacíos de la misma clase, cada uno tiene su propia dirección de memoria y cuando se comparan objetos, lo que se compara es esa dirección de memoria.</p>
+
+  <p class="text">Una vez creado un objeto de una clase, es posible (en JavaScript) añadirle propiedades y métodos. Por ejemplo en las siguientes instrucciones se añaden las propiedades "r=2.3" y "s=4.1" al objeto "obj1" y las propiedades "x=5.2" y "y=7.1" al objeto "obj2":</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">obj1.r = 2.3;<br>obj1.s = 4.1;<br>obj1</div>
+      <div class="resultado"></div>
+      <div class="instruccion">obj2.x = 5.2;<br>obj2.y = 7.1;<br>obj2</div>
+      <div class="resultado"></div>
+  </div>
+
+  <p class="text">Y como cada objeto es independiente (aunque sean de la misma clase) las propiedades añadidas a un objeto, no afectan al otro.</p>
+
+  <p class="text">Debido a que no se pueden crear dos o más clases con el mismo nombre, cuando se intenta modificar una clase (en la calculadora JavaScript) se produce un error.</p>
+
+  <p class="text">Cuando se programa (cuando se codifica) casi siempre es necesario corregir o modificar el progrma y como una clase estándar no puede ser modificada, <b>las clases (en la calculadora JavaScript) se crearan como clases anónimas</b> de acuerdo a la siguiente sintaxis.</p>
+
+  <div class="codigo">var nombre_de_la_clase = class {<br>  ...<br>  propiedades y métodos<br>  ...<br>};</div>
+
+  <p class="text">Por supuesto, una clase vacía no es de utilidad práctica. Para que una clase sea de utilidad práctica debe contar con algunas propiedades y métodos.</p>
+  
+  <p class="text">Por ejemplo, se puede crear la clase "Persona", con las propiedades "nombres" (valor por defecto "Carlos") y "apellidos" (valor por defecto "Pérez") y el método "nombreCompleto", que devuelva el nombre completo de la persona:</p>
+
+  <div class="calculadora" spellcheck="false">
+    <div class="instruccion">var Persona = class {<br>  nombres = "Carlos";<br>	apellidos = "Perez";<br>	nombreCompleto() {<br>    return `${this.nombres} ${this.apellidos}`;<br>  }<br>};</div>
+    <div class="resultado"></div>
+</div>
+
+<p class="text">Observe que en el método "nombre_completo", para acceder a las propiedades del objeto, se escribe <strong class="style1">this</strong> delante del nombre de las propiedades. Como ya se explicó previamente, <strong class="style1">this</strong> es la variable en la que JavaScript recibe (automáticamente) el objeto desde el cual se ha llamado al método.</p>
+
+<p class="text">Creando un objeto de esta clase ("persona1") y llamando al método "nombreCompleto" se obtiene:</p>
+<div class="calculadora" spellcheck="false">
+  <div class="instruccion">var persona1 = new Persona()</div>
+  <div class="resultado"></div>
+  <div class="instruccion">persona1.nombreCompleto()</div>
+  <div class="resultado"></div>
+</div>
+
+<p class="text">Asignando a "persona1" otros nombres y apellidos y llamando al método "nombreCompleto", se obtiene:</p>
+
+<div class="calculadora" spellcheck="false">
+  <div class="instruccion">persona1.nombres = "Carlos Antonio";<br>persona1.apellidos = "Resini Bejarano";<br>persona1.nombreCompleto()</div>
+  <div class="resultado"></div>
+</div>
+<br>
+
+
+  <div class="ejercicio" id="ejercicio8" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span></p></div><p class="pregunta"><span class="pregunta"></span>Como una clase anónima, cree la clase vacía "Fecha", luego, en otra celda de código, cree el objeto "miFecha" y en otra celda añada a "miFecha" las propiedades "día" ("lunes"), "mes" ("junio") y "año" (2024) y muestre el objeto resultante.</p><div id="pregunta12" class="calculadora" spellcheck="false"><div class="instruccion">var Fecha=class{};</div><div class="resultado"></div><div class="instruccion">var miFecha=new Fecha();</div><div class="resultado"></div><div class="instruccion">miFecha.día="lunes";<br>miFecha.mes="junio";<br>miFecha.año=2024;<br>miFecha</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="9" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 8 -->
+  <div class="ejercicio" id="ejercicio9" enunciado="1"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span></p></div><p class="pregunta"><span class="pregunta"></span>Como una clase anónima, cree la clase "Auto", con las propiedades "marca" ("Suzuki"), "tipo" ("Vagoneta") y "modelo" (2020), luego, en otra celda de código, cree el objeto "miAuto" y muestre el objeto resultante. Finalmente en otra celda de código cambie los valores de las propiedades de "miAuto" a "JAC", "Sedán" y 2023 y muestre el objeto resultante.</p><div id="pregunta18" class="calculadora" spellcheck="false"><div class="instruccion">var Auto=class{<br>  marca="Suzuki";<br>tipo="Vagoneta";<br>modelo=2020;<br>};</div><div class="resultado"></div><div class="instruccion">var miAuto=new Auto();<br>miAuto</div><div class="resultado"></div><div class="instruccion">miAuto.marca="JAC";<br>miAuto.tipo="Sedán";<br>miAuto.modelo=2023;<br>miAuto</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="12" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 9 -->
+  <div class="ejercicio" id="ejercicio10" enunciado="1"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span></p></div><p class="pregunta"><span class="pregunta"></span>Como una clase anónima, cree la clase "Cuadrado", con la propiedad "lado" (12) y los métodos "perímetro" y "área" que devuelvan el perímetro y área del cuadrado. Luego, en otra celda de código cree el objeto cuadrado1 y muestre su perímetro y área. Finalmente, en otra celda de código, cambie el valor de la propiedad "lado" a 25 y muestre su perímetro y área.</p><div id="pregunta23" class="calculadora" spellcheck="false"><div class="instruccion">var Cuadrado=class{<br>  lado=12;<br>perímetro(){<br>  return this.lado*4;<br>}<br>área(){<br>  return this.lado**2;<br>}<br>};</div><div class="resultado"></div><div class="instruccion">var cuadrado1=new Cuadrado();<br>print(cuadrado1.perímetro());<br>print(cuadrado1.área());<br></div><div class="resultado"></div><div class="instruccion">cuadrado1.lado=25;<br>print(cuadrado1.perímetro());<br>print(cuadrado1.área());</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="14" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 10 -->
+
+
+
+
+  <h3 class="text">El constructor</h3>
+
+  <p class="text">No es muy útil crear objetos que tengan propiedades con los mismos valores (como se ha hecho hasta ahora). Por el contrario, en la práctica, las propiedades de los objetos (el estado de los objetos) son casi siempre diferentes.</p>
+
+  <p class="text">Para crear un objetos donde sea posible asignar valores diferentes a sus propiedades, se debe programar el <strong class="style1">constructor</strong> de la clase.</p>
+  
+  <p class="text">El <dfn class="style1">constructor</dfn> es un método especial (una función) que se ejecuta automáticamente cuando se crea una instancia de la clase (cuando se crea un objeto) y es empleado para asignar valores iniciales a las propiedades del objeto que está siendo creado, así como realizar algunas validaciones y ejecutar los procedimientos iniciales que sean necesarios para dejar el objeto listo para su uso.</p>
+
+  <p class="text">Así, en el siguiente ejemplo, se crea la clase "Persona" que, al momento de crear el objeto, permite asignar los nombres, apellidos y cédula de identidad (ci) del objeto. Además, al igual que en los ejemplos anteriores la clase cuenta con el método "nombreCompleto", sólo que ahora es creado con la palabra <strong class="style1">get</strong> por delante. Los métodos creados de esta manera se conocen como <strong class="style1">métodos getter</strong> y se caracterizan porque sólo devuelven un resultado, no reciben ningún dato y son llamados como se llama a una propiedad, es decir escribiendo únicamente el nombre (sin los paréntesis).</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">var Persona = class {<br>  constructor(nombres, apellidos, ci) {<br>    this.nombres = nombres;<br>    this.apellidos = apellidos;<br>    this.ci = ci;<br>  }<br>  get nombreCompleto() {<br>    return `${this.nombres} ${this.apellidos}`;<br>  }<br>}</div>
+      <div class="resultado"></div>
+  </div>
+
+  <p class="text">A partir de este ejemplo, <b><i>si un método no recibe ningún dato y sólo devuelve un resultado, debe ser declarado como un método getter</i></b>.</p>
+
+  <p class="text">Ahora, con esta clase y gracias a su constructor, se crean dos objetos ("p1" y "p2") con valores diferentes para cada uno de ellos:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">var p1 = new Persona("Juan Carlos", "Carranza Siles", 23821245);<br>print(p1.nombreCompleto);<br>p1.ci</div>
+      <div class="resultado"></div>
+      <div class="instruccion">var p2 = new Persona("Yolanda", "Vidal Argandoña", 75343235);<br>print(p2.nombreCompleto);<br>p2.ci</div>
+      <div class="resultado"></div>
+  </div>
+  <br>
+
+  <div class="ejercicio" id="ejercicio11" enunciado="0"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span></p></div><p class="pregunta"><span class="pregunta"></span>Como una clase anónima, cree la clase "Fecha", con un constructor que reciba los valores de las propiedades "día", "mes" y "año". Luego, en otra celda de código, cree el objeto "fecha1" con los valores "lunes", "junio" y 2024 y muestre el objeto resultante. Finalmente, en otra celda de código, cree el objeto "fecha2" con los valores "miércoles", "agosto" y 2019 y muestre el objeto resultante.</p><div id="pregunta27" class="calculadora" spellcheck="false"><div class="instruccion">var Fecha=class{<br>  constructor(día,mes,año){<br>    this.día=día;<br>    this.mes=mes;<br>    this.año=año;<br>  }<br>  <br>};</div><div class="resultado"></div><div class="instruccion">var fecha1=new Fecha("lunes", "junio" , 2024);<br>fecha1</div><div class="resultado"></div><div class="instruccion">var fecha2=new Fecha( "miércoles", "agosto" , 2019);<br>fecha2</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="12" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 11 -->
+  <div class="ejercicio" id="ejercicio12" enunciado="3"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span></p></div><p class="pregunta"><span class="pregunta"></span>Como una clase anónima, cree la clase "TriánguloEquilátero", con un constructor que reciba el valor de la propiedad "lado" e implemente los métodos getter "perímetro" y "área" que devuelvan el perímetro y área \(\left(\sqrt{3}/4*lado^2\right)\) del triángulo. Luego, en otra celda de código cree el objeto "triángulo1", con un lado igual a 7 y muestre su perímetro y área. Finalmente, en otra celda de código, cree el objeto "triángulo2" con un lado igual a 11 y muestre su perímetro y área.</p><div id="pregunta35" class="calculadora" spellcheck="false"><div class="instruccion">var TriánguloEquilátero=class{<br>  constructor(lado){<br>    this.lado=lado;<br>  }<br>  get perímetro(){<br>    return 3*this.lado;<br>  }<br>  get área(){<br>    return Math.sqrt(3)/4*this.lado**2;<br>  }<br>};</div><div class="resultado"></div><div class="instruccion">var triángulo1=new TriánguloEquilátero(7);<br>print(triángulo1.perímetro);<br>print(triángulo1.área);</div><div class="resultado"></div><div class="instruccion">var triángulo2=new TriánguloEquilátero(11);<br>print(triángulo2.perímetro);<br>print(triángulo2.área);</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="14" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 12 -->
+
+
+
+  <h3 class="text">Herencia</h3>
+ 
+  <p class="text">En la programación orientada a objetos (POO), una clase puede (y generalmente lo hace) heredar las propiedades y métodos de otra clase. De hecho (por defecto) todas las clases en JavaScript y en consecuencia, todos los objetos, heredan automáticamente de la clase predefinida <b class="style1">Object</b>.</p>
+
+  <p class="text">Para que explícitamente una clase herede de otra (extienda a otra) se emplea la palabra reservada <b class="style1">extends</b>, de acuerdo al siguiente sintaxis</p>
+
+  <div class="codigo">class nombre_clase_extendida extends nombre_clase_base {<br>  ...<br>}</div>
+
+  <p class="text">Cuando la clase padre (la clase base) tiene un <strong class="style1">constructor</strong> y la clase hija declara nuevas propiedades, debe tener su propio <dfn class="style1">constructor</dfn> y en el mismo, lo primero que se debe hacer es llamar al constructor de la clase padre. Para llamar al constructor de la clase padre, se emplea el método especial <strong class="style1">super</strong> (<dfn class="style1">super</dfn> permite, también, llamar a los métodos de la clase padre, con la sintaxis: <dfn class="style1">super.método()</dfn>).</p>
+
+  <p class="text">Por ejemplo, en la siguiente instrucción se crea la clase <dfn class="style1">Estudiante</dfn>, que hereda de la clase <dfn class="style1">Persona</dfn> (extiende la clase <dfn class="style1">Persona</dfn>) añadiendo una nueva propiedad: "carrera":</p>
+  
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">var Estudiante = class extends Persona {<br><br>  constructor(nombres, apellidos, ci, carrera) {<br>    super(nombres, apellidos, ci);<br>    this.carrera = carrera;<br>  }<br><br>};</div>
+      <div class="resultado"></div>
+  </div>
+
+  <p class="text">Con el cual se puede crear, por ejemplo, el objeto "estudiante1":</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">var estudiante1 = new Estudiante("Alberto", "Sandi Carballo", 32883235, "Ingeniería de Sistemas");</div>
+      <div class="resultado"></div>
+  </div>
+
+  <p class="text">Y desde este objeto, se puede llamar tanto a los métodos y propiedades del padre ("nombreCompleto" y "ci") como a su propiedad ("carrera"):</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">print(estudiante1.nombreCompleto);<br>print(estudiante1.ci);<br>estudiante1.carrera</div>
+      <div class="resultado"></div>
+  </div>
+  <br>
+
+  <div class="ejercicio" id="ejercicio13" enunciado="2"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span></p></div><p class="pregunta"><span class="pregunta"></span>Como una clase anónima, cree la clase "Rectángulo", con un constructor que reciba el valor de las propiedades "lado1" y "lado2" e implemente el método getter "área" que devuelvan el  área del rectángulo. En otra celda de código cree la clase "PRectangular" que herede de la clase "Rectángulo", añada la propiedad "altura" e implemente el método getter "volumen" que devuelva el volumen (área*altura) del prisma cuadrangular de base rectangular. Luego, en otra celda de código cree el objeto "prectangular1" de lados 10 y 15, una altura igual a 20 y muestre el volumen del prisma.</p><div id="pregunta39" class="calculadora" spellcheck="false"><div class="instruccion">var Rectángulo=class{<br>  constructor(lado1,lado2){<br>    this.lado1=lado1;<br>    this.lado2=lado2;<br>  }<br>  get área(){<br>    return this.lado1*this.lado2;<br>  }<br>};</div><div class="resultado"></div><div class="instruccion">var PRectangular=class extends Rectángulo{<br>  constructor(lado1,lado2,altura){<br>    super(lado1,lado2);<br>    this.altura=altura;<br>  }<br>  get volumen(){<br>    return this.área*this.altura;<br>  }<br>};</div><div class="resultado"></div><div class="instruccion">var prectangular1=new PRectangular(10,15,20);<br>prectangular1.volumen</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="15" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 13 -->
+
+  <p class="text">Como se dijo, todas las clases en JavaScript heredan, automáticamente, de la clase <dfn class="style1">Object</dfn>, por lo tanto, todos los objetos heredan los métodos dinámicos de esta clase.</p>
+
+  <p class="text">De los métodos heredados de <dfn class="style1">Object</dfn>, son de particular interés los métodos <strong class="style1">valueOf</strong> y <strong class="style1">toString</strong>. El método <strong class="style1">valueOf</strong> (empleando ya en el capítulo previo) es llamado automáticamente por JavaScript, cuando un objeto forma parte de una expresión. Si es posible, JavaScript emplea el valor devuelto por <dfn class="sytle1">valueOf</dfn> para realizar las operaciones.</p>
+  
+  <p class="text">Por defecto, el método <dfn class="style1">valueOf</dfn> de <dfn class="style1">Object</dfn>, simplemente devuelve el objeto desde el cual es llamado, lo que no es de utilidad práctica. Por ese motivo las clases que lo heredan (todas las clases) deben sobreescribirlo, para que devuelva un valor que sea de utilidad práctica en las expresiones en las cuales aparecen sus objetos.</p>
+  
+  <p class="text">Igualmente, el método <dfn class="style1">toString</dfn>, es llamado automáticamente por JavaScript cuando necesita un texto que represente al objeto. Por defecto el método <dfn class="style1">toString</dfn>, de la clase <dfn class="style1">Object</dfn>, devuelve el texto "[object Object]", que no es de utilidad práctica. Por esa razón, este método también debe ser redefinido (reescrito) en las clases que lo heredan (en todas las clases) para que devuelva un valor (un string) que represente adecuadamente al objeto.</p>
+
+  <p class="text">Por ejemplo, se pueden sobreescribir estos métodos en la clase <dfn class="style1">Estudiante</dfn>, de manera que <dfn class="style1">valueOf</dfn> devuelva (solo a manera de ejemplo) la carrera del estudiante y que <dfn class="style1">toString</dfn> devuelva su nombre completo:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">var Estudiante = class extends Persona {<br><br>  constructor(nombres, apellidos, ci, carrera) {<br>    super(nombres, apellidos, ci);<br>    this.carrera = carrera;<br>  }<br>  <br>  valueOf() {<br>    return this.carrera;<br>  }<br>  <br>  toString() {<br>    return this.nombreCompleto;<br>  }<br><br>};</div>
+      <div class="resultado"></div>
+  </div>
+
+  <p class="text">Ahora, si se crea un objeto de esta clase:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">estudiante2 = new Estudiante("Jorge Antonio", "Gomez Cervantes", 30284772, "Ingeniería de Software");</div>
+      <div class="resultado"></div>
+  </div>
+  <p class="text">Y se emplea en una expresión, se obtiene:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">"El estudiante está en la carrera de: "+estudiante2</div>
+      <div class="resultado"></div>
+  </div>
+
+  <p class="text">Porque, JavaScript, al tratarse de una expresión llama automáticamente al método <strong class="style1">valueOf</strong>, con lo que el nombre del objeto es reemplazado por la carrera del estudiante.</p>
+
+  <p class="text">Si se requiere la cadena (string) del objeto, como cuando el objeto forma parte de una plantilla literal:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">`El nombre completo de la persona es: ${estudiante2}`</div>
+      <div class="resultado"></div>
+  </div>
+
+  <p class="text">JavaScript llama automáticamente al método <strong class="style1">toString</strong>, con lo que el objeto es reemplazado con el nombre completo del estudiante.</p>
+
+  <div class="ejercicio" id="ejercicio14" enunciado="3"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span></p></div><p class="pregunta"><span class="pregunta"></span>Como una clase anónima, cree la clase "Ciudad", con un constructor que reciba los valores de las propiedades "nombre", "departamento" y "país" y sobreescriba el método "valueOf" para que (empleando una plantilla literal) devuelva el nombre y departamento en el formato "(nombre), (departamento)" y el método "toString" para que devuelva el nombre y el país en el formato "(nombre), (país)". En otra celda cree el objeto "ciudad1" con los valores 5, "Sucre", "Chuquisaca" y "Bolivia", en otra emplee el objeto "ciudad1" en la expresión: "Capital: "+ciudad1 y en otra la expresión literal `Destino: ciudad1`.</p><div id="pregunta45" class="calculadora" spellcheck="false"><div class="instruccion">var Ciudad=class{<br>  constructor(nombre,departamento,país){<br>    this.nombre=nombre;<br>    this.departamento=departamento;<br>    this.país=país;<br>  }<br>  valueOf(){<br>    return `${this.nombre}, ${this.departamento}`;<br>  }<br>  toString(){<br>    return `${this.nombre}, ${this.país}`;<br>  }<br>};</div><div class="resultado"></div><div class="instruccion">var ciudad1=new Ciudad("Sucre", "Chuquisaca" , "Bolivia");</div><div class="resultado"></div><div class="instruccion">print( "Capital: "+ciudad1);</div><div class="resultado"></div><div class="instruccion">print( `Destino: ${ciudad1}`);</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="16" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 14 -->
+
+
+
+  <h2 class="text">Expresiones condicionales</h2>
+
+  <p class="text">Las expresiones condicionales son aquellas que involucran operadores aritméticos, relacionales y/o lógicos y que devuelven un valor booleano o un valor que puede ser interpretado como booleano.</p>
+
+  <p class="text">Algunos problemas condicionales simples pueden ser resueltos empleando dírectamente expresiones condicionales. Por ejemplo, para dertermnar si un número es par (o impar) es suficiente verificar que el residuo de su división entre cero, sea cero.</p>
+  
+  <p class="text">Para resolver un problema simple como este (empleando una clase) se tienen por lo menos 3 opciones:</p>
+
+  <ol class="text" type="a">
+    <li class="text">Crear una clase independiente, con una propiedad de tipo numérica, sobre la que trabajan los métodos de la clase. Esta es la opción más larga porque es necesario sobreescribir todos los métodos faltantes, tales como <dfn class="style1">valueOf</dfn> y <dfn class="style1">toString</dfn>.</li>
+    <li class="text">En lugar de sobreescribir todos los métodos, se crea una clase que hereda de otra, en este caso, al tratarse de una operación con números la clase padre más adecuada es <strong class="style1">Number</strong>. De esa manera sólo es necesario escribir los nuevos métodos.</li>
+    <li class="text">En lugar de crear una nueva clase, se modifica una existente, simplemente añadiendo los nuevos métodos (una vez más, como se trata de operaciones con números, la clase a modificar es <strong class="style1">Number</strong>). Esta es la opción más corta y práctica, pero también la menos aconsejabe y menos segura, porque se modifica una clase predefinida del lenguaje, lo que puede dar lugar a errores inesperados.</li>
+  </ol>
+
+  <p class="text">El código que resuelve el problema, con la primera opción (clase independiente), es:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">var Número = class {<br><br>  constructor(número) {<br>    this.n = número;<br>  }<br><br>  get esPar() {<br>    return this.n%2===0;<br>  }<br><br>  get esImpar() {<br>    return this.n%2!==0;<br>  }<br><br>}</div>
+      <div class="resultado"></div>
+  </div>
+
+  <p class="text">La cual permite crear objetos de esta clase y determinar si son pares o impares. Por ejemplo, a continuación se crea el objeto "x" con el números 34 y se determina si es par e impar:</p>
+
+  <div class="calculadora" spellcheck="false">
+    <div class="instruccion">var x = new Número(34)</div>
+    <div class="resultado"></div>
+    <div class="instruccion">x.esPar</div>
+    <div class="resultado"></div>
+    <div class="instruccion">x.esImpar</div>
+    <div class="resultado"></div>
+  </div>
+
+  <p class="text">Pero si se emplea el objeto en una expresión, por ejemplo si se le suma un número, o en una plantilla literal:</p>
+
+  <div class="calculadora" spellcheck="false">
+    <div class="instruccion">x+7</div>
+    <div class="resultado"></div>
+    <div class="instruccion">`El valor del número es ${x}`</div>
+    <div class="resultado"></div>
+  </div>
+
+  <p class="text">JavaScript reemplaza (en ambos casos) el objeto "x" por la cadena "[object Object]".</p>
+
+  <p class="text">En el primer caso (la suma), JavaScript llama primero a <dfn class="style1">valueOf</dfn>, pero como el resultado es un objeto (el objeto original), que no puede ser sumado, llama a <dfn class="style1">toString</dfn> (que devuelve "[object Object]"), entonces concatena (suma) esa cadena a "7" (es decir la cadena del número 7).</p>
+
+  <p class="text">En el segundo caso, JavaScript llama a <dfn class="style1">toString</dfn> y reemplaza "[object Object]" en lugar de "${x}".</p>
+
+  <p class="text">En consecuencia, es necesario sobreescribir los métodos <dfn class="style1">valueOf</dfn> y <dfn class="style1">toString</dfn>, de manera que devuelvan el número y el texto del número:</p>
+
+  <div class="calculadora" spellcheck="false">
+    <div class="instruccion">var Número = class {<br><br>  constructor(número) {<br>    this.n = número;<br>  }<br><br>  get esPar() {<br>    return this.n%2===0;<br>  }<br><br>  get esImpar() {<br>    return this.n%2!==0;<br>  }<br>  <br>  valueOf() {<br>    return this.n;<br>  }<br>  <br>  toString() {<br>    return this.n.toString();<br>  }<br><br>}</div>
+    <div class="resultado"></div>
+</div>
+
+  <p class="text">Donde los métodos getter "esPar" y "esImpar" siguen funcionando como antes, pero ahora, cuando el objeto aparece en una expresión es reemplazado por su valor numérico y cuando es empleado en una plantilla literal o en cualquier expresión que requiera un texto, es reemplazado por el número en formato de cadena:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">y = new Número(27);</div>
+      <div class="resultado"></div>
+      <div class="instruccion">y.esPar</div>
+      <div class="resultado"></div>
+      <div class="instruccion">y.esImpar</div>
+      <div class="resultado"></div>
+      <div class="instruccion">y+15</div>
+      <div class="resultado"></div>
+      <div class="instruccion">`El valor de y es: ${y}`</div>
+      <div class="resultado"></div>
+  </div>
+
+  <p class="text">El código que resuelve el problema con la segunda opción (clase heredada), es:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">var Número2 = class extends Number {<br>  <br>  get esPar() {<br>    return this%2===0;<br>  }<br>  <br>  get esImpar() {<br>    return this%2!==0;<br>  }<br><br>}</div>
+      <div class="resultado"></div>
+  </div>
+
+  <p class="text">Note que la nueva clase no tiene un constructor propio, porque la clase heredada no añade ninguna propiedad. Por lo tanto la clase heredada emplea el constructor de la clase padre ("Number"), que simplemente recibe el número.</p>
+
+  <p class="text">Tampoco es necesario sobreescribir los métodos <dfn class="style1">valueOf</dfn> y <dfn class="style1">toString</dfn>, porque son heredados de la clase <strong class="style1">Number</strong> y en consecuencia son los métodos correctos para trabajar con números. De hecho, la principal razón por la que no es necesario definir una nueva propiedad en la clase heredada, es porque el método <dfn class="style1">valueOf</dfn> de la clase Number devuelve el número (el valor primitivo).</p>
+
+  <p class="text">Creando el objeto "z", de esta clase, se obtienen los resultados esperados:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">var z = new Número2(71);</div>
+      <div class="resultado"></div>
+      <div class="instruccion">z.esPar</div>
+      <div class="resultado"></div>
+      <div class="instruccion">z.esImpar</div>
+      <div class="resultado"></div>
+      <div class="instruccion">z+12</div>
+      <div class="resultado"></div>
+      <div class="instruccion">`El valor de z es: ${z}`</div>
+      <div class="resultado"></div>
+  </div>
+
+  <p class="text">Para la tercera opción, no es suficiente añadir el método a la propiedad <strong class="style1">prototype</strong> de la clase Number, como se ha hecho en los anteriores capítulos, porque de esa forma sólo es posible añadir métodos estándar, no métodos getter/setter. Para añadir métodos getter/setter se debe emplear el método estático <strong class="style1">defineProperty</strong> de la clase <strong class="style1">Object</strong>, de acuerdo a la siguiente sintaxis:</p>
+
+  <div class="codigo">Object.defineProperty(objeto o clase, propiedad, {<br>  get() {<br>      ...<br>  },<br>  set(valor) {<br>      ...<br>  },<br>  enumerable: true/false,<br>  configurable: true/false<br>})</div>
+
+  <p class="text">Donde solo es imprescindible definir un método getter (<dfn class="style1">get</dfn>) o un método setter (<dfn class="style1">set</dfn>), el resto las propiedades son opcionales.</p>
+  
+  <p class="text">Por defecto <dfn class="style1">enumerable</dfn> y <dfn class="style1">configurable</dfn> son falsos, lo que implica que él o los métodos definidos no aparecen como propiedades de la clase (enumerable) y que no pueden ser modificados (configurable). Dado que, casi siempre, es necesario modificar o corregir el código, <b>es prácticamente imprescindible</b> (por lo menos en la calculadora Javascript) <b>colocar la propiedad configurable en true</b>.</p>
+
+  <p class="text">Con el método <dfn class="style1">defineProperty</dfn> se puede añadir también una propiedad a la clase, de acuerdo a la siguiente sintaxis:</p>
+
+  <div class="codigo">Object.defineProperty(objeto o clase, propiedad, {<br>  value: valor,<br>  writable: true/false,<br>  enumerable: true/false,<br>  configurable: true/false<br>})</div>
+
+  <p class="text">Donde sólo es necesario asignar el valor a la propiedad <dfn class="style1">value</dfn>. El resto de las campos son opcionales y por defecto tienen un valor igual a <dfn class="style1">false</dfn>, que, en el caso de <dfn class="style1">writable</dfn>, significa que el valor asignado a la propiedad no puede ser modificado.</p>
+
+  <p class="text">Para definir dos o más métodos (o propiedades) al mismo tiempo, una mejor alternativa es el método estático <dfn class="style1">defineProperties</dfn>, que tiene la sintaxis:</p>
+
+  <div class="codigo">Object.defineProperties(objeto o clase, {<br>  propiedad1/método1: {<br>      ...<br>  },<br>  propiedad2/método2: {<br>      ...<br>  },<br>  ...<br>  propiedadn/métodon: {<br>      ...<br>  }<br>})</div>
+
+  <p class="text">Donde, cada propiedad/método, puede tener todos los campos mostrados en <dfn class="style1">defineProperty</dfn>.</p>
+
+  <p class="text">Como en este caso se quiere añadir dos métodos, la opción más adecuada es <dfn class="style1">defineProperties</dfn>:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">Object.defineProperties(Number.prototype, {<br>  <br>  esPar: {<br>    get() {<br>      return this%2===0;<br>    },<br>    configurable: true<br>  },<br><br>  esImpar: {<br>    get() {<br>      return this%2!==0;<br>    },<br>    configurable: true<br>  }<br>  <br>});</div>
+      <div class="resultado"></div>
+  </div>
+  
+  <p class="text">Al tratarse de la clase estándar <dfn class="style1">Number</dfn>, no es imprescindible crear objetos de esa clase, pues los métodos pueden ser llamados directamente desde los números (como se vio en capítulos previos):</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">(124).esPar</div>
+      <div class="resultado"></div>
+      <div class="instruccion">(311).esImpar</div>
+      <div class="resultado"></div>
+  </div>
+  <br>
+
+
+  <div class="ejercicio" id="ejercicio15" enunciado="3"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span>Un número es positivo si es mayor o igual a cero.</p></div><p class="pregunta"><span class="pregunta"></span>Como una clase anónima, cree la clase "Número", como una clase heredada de la clase "Number", que determine, mediante el método getter "esPositivo" si es positivo (true). Luego, en celdas de código independientes: <b>a)</b> Cree el objeto "n1" con el valor 82; <b>b)</b> Cree el objeto "n2" con el valor -61; <b>c)</b> Determine si "n1" es positivo; <b>d)</b> Determine si "n2" es positivo; <b>e)</b> Sume los objetos "n1" y "n2"; <b>f)</b> Con una plantilla literal muestre el valor de "El valor de n1 es (n1) y el de n2 es (n2)".</p><div id="pregunta50" class="calculadora" spellcheck="false"><div class="instruccion">var Número=class extends Number{<br>  <br>  get esPositivo(){<br>    return this &gt;=0;<br>  }<br>};</div><div class="resultado"></div><div class="instruccion">var n1=new Número(82)</div><div class="resultado"></div><div class="instruccion">var n2=new Número(-61)</div><div class="resultado"></div><div class="instruccion">print(n1.esPositivo);</div><div class="resultado"></div><div class="instruccion">print(n2.esPositivo);</div><div class="resultado"></div><div class="instruccion">print(n1+n2)</div><div class="resultado"></div><div class="instruccion">print(`El valor de n1 es ${n1} y el de n2 es ${n2}`)</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="16" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 15 -->
+
+
+
+  <h2 class="text">Diagramas de flujo</h2>
+
+  <p class="text">A partir de este capítulo, algunos algoritmos serán presentados en forma de diagramas de flujo. Dichos diagramas han sido elaborados con la ayuda de la librería <a href="https://gojs.net/latest/index.html" target="_blank">GoJS</a>.</p>
+
+  <p class="text">En los diagramas de flujo se emplearán las formas geométricas estándar. Así, el inicio y el fin se representan con nodos rectangulares de lados redondeados (píldoras):</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">gojsGraph({divi, modelo: { "class": "go.GraphLinksModel",  "linkFromPortIdProperty": "fromPort",  "linkToPortIdProperty": "toPort",  "nodeDataArray": [ {"category":"Start", "text":"inicio", "key":-1, "loc":"-299 -366"},{"category":"Start", "text":"fin", "key":-2, "loc":"-202 -366"} ],  "linkDataArray": []}})</div>
+  </div>
+  
+  <p class="text">La entrada de datos y la salida de resultados, se representan, respectivamente, con un paralelogramo y un rectángulo de fondo ondulado:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">gojsGraph({divi, modelo: { "class": "go.GraphLinksModel",  "linkFromPortIdProperty": "fromPort",  "linkToPortIdProperty": "toPort",  "nodeDataArray": [ {"category":"Input", "text":"entrada", "key":-3, "loc":"-119-369"},{"category":"Output", "text":"salida", "key":-5, "loc":"-21-366"} ],  "linkDataArray": []}})</div>
+  </div>
+
+  <p class="text">Para las condiciones (preguntas) se emplea un rombo:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">gojsGraph({divi, modelo: { "class": "go.GraphLinksModel",  "linkFromPortIdProperty": "fromPort",  "linkToPortIdProperty": "toPort",  "nodeDataArray": [ {"category":"Conditional", "text":"condición", "key":-4, "loc":"-90-365"} ],  "linkDataArray": []}})</div>
+  </div>
+  
+  <p class="text">El símbolo para las instrucciones (procesos, operaciones, comandos) es un rectángulo:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">gojsGraph({divi, modelo: { "class": "go.GraphLinksModel",  "linkFromPortIdProperty": "fromPort",  "linkToPortIdProperty": "toPort",  "nodeDataArray": [ {"category":"Process", "text":"proceso", "key":-2, "loc":"-122-367"} ],  "linkDataArray": []}})</div>
+  </div>
+  
+  <p class="text">Los módulos (subrutinas) se representan con un rectángulo con dos líneas verticales adicionales, a ambos lados:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">gojsGraph({divi, modelo: { "class": "go.GraphLinksModel",  "linkFromPortIdProperty": "fromPort",  "linkToPortIdProperty": "toPort",  "nodeDataArray": [ {"category":"Procedure", "text":"subrutina", "key":-7, "loc":"-115-364"} ],  "linkDataArray": []}})</div>
+  </div>
+
+  <p class="text">Aunque no es propiamente un estándar (pero sí una forma ampliamente utilizada en la práctica) para representar la estructura <dfn class="style1">for</dfn>, se emplea un rectángulo de lados angulares:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">gojsGraph({divi, modelo: { "class": "go.GraphLinksModel",  "linkFromPortIdProperty": "fromPort",  "linkToPortIdProperty": "toPort",  "nodeDataArray": [ {"category":"For", "text":"desde", "key":-6, "loc":"-131-375"} ],  "linkDataArray": []}})</div>
+  </div>
+
+  <p class="text">Para conectar dos puntos separados del diagrama, se emplean círculos:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">gojsGraph({divi, modelo: { "class": "go.GraphLinksModel",  "linkFromPortIdProperty": "fromPort",  "linkToPortIdProperty": "toPort",  "nodeDataArray": [ {"category":"Connector", "text":"...", "key":-8, "loc":"-146-376"} ],  "linkDataArray": []}})</div>
+  </div>
+
+  <p class="text">Por ejemplo, el siguiente diagrama, corresponde al algoritmo para calcular (y devolver) el perímetro y área de un círculo de radio "r":</p>
+  
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">gojsGraph({divi, modelo: { "class": "go.GraphLinksModel",  "linkFromPortIdProperty": "fromPort",  "linkToPortIdProperty": "toPort",  "nodeDataArray": [ {"category":"Start", "text":"paCirculo", "key":-1, "loc":"-107 -374"},{"category":"Input", "text":"radio: r", "key":-3, "loc":"-107 -327"},{"category":"Process", "text":"p = 2*PI*r", "key":-2, "loc":"-107 -277"},{"category":"Process", "text":"a = PI*r**2", "key":-4, "loc":"-107 -226"},{"category":"Output", "text":"p, a", "key":-5, "loc":"-107 -169"},{"category":"Start", "text":"fin", "key":-6, "loc":"-107 -116"} ],  "linkDataArray": [ {"from":-1, "to":-3, "fromPort":"B", "toPort":"T", "points":[-107,-358.7333213806152,-107,-348.7333213806152,-107,-348.7333213806152,-107,-351.2666786193848,-107,-351.2666786193848,-107,-341.2666786193848]},{"from":-3, "to":-2, "fromPort":"B", "toPort":"T", "points":[-107,-312.7333213806152,-107,-302.7333213806152,-107,-302.7333213806152,-107,-304.2666786193848,-107,-304.2666786193848,-107,-294.2666786193848]},{"from":-2, "to":-4, "fromPort":"B", "toPort":"T", "points":[-107,-259.7333213806152,-107,-249.73332138061522,-107,-249.73332138061522,-107,-253.26667861938478,-107,-253.26667861938478,-107,-243.26667861938478]},{"from":-4, "to":-5, "fromPort":"B", "toPort":"T", "points":[-107,-208.73332138061525,-107,-198.73332138061525,-107,-197.6722262064616,-107,-197.6722262064616,-107,-196.61113103230795,-107,-186.61113103230795]},{"from":-5, "to":-6, "fromPort":"B", "toPort":"T", "points":[-107,-156.31998565673828,-107,-146.31998565673828,-107,-143.79333213806154,-106.99999999999999,-143.79333213806154,-106.99999999999999,-141.26667861938478,-106.99999999999999,-131.26667861938478]} ]}})</div>
+  </div>
+  
+  <p class="text">Como se puede ver, para calcular el perímetro y área de un círculo, se debe recibir el radio del círculo (r), luego, con el radio recibido se calcula el perímetro (p) y el área (a). Finalmente, se devuelven el perímetro (p) y el área (a) calculados, con lo que el proceso concluye.</p>
+
+  <p class="text">Las expresiones matemáticas en los diagramas de flujo, se escribirán empleando los operadores y funciones de JavaScript, pero sin <b>Math</b> en las funciones y constantes matemáticas (como se ha hecho en el ejemplo).</p>
+
+  <p class="text">Una vez elaborado el diagrama de flujo, la codificación (el escribir el programa propiamente) es principalmente un proceso mecánico, pues la lógica, que es la secuencia de acciones que resuelven el problema, ya ha sido resuelta en el diagrama de flujo.</p>
+
+  <p class="text">Así, el código correspondiente a este diagrama de flujo, implementado como una clase heredada, es:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">var Círculo = class extends Number {<br><br>  get paCírculo() {<br>    const p = 2*Math.PI*this;<br>    const a = Math.PI*this**2;<br>    return {perímetro: p, área: a};<br>  }<br><br>}</div>
+      <div class="resultado"></div>
+  </div>
+
+  <p class="text">Para devolver los dos resultados se ha empleado un <dfn class="style1">objeto literal</dfn>. Como se recordará, un <dfn class="style1">objeto literal</dfn> se crea encerrando las propiedades del objeto entre llaves. Cada propiedad se crea escribiendo su nombre y su valor. Las propiedades se separan con comas.</p>
+
+  <p class="text">Creando un objeto de esta clase, con un radio igual a 2.54 y llamando al método paCirculo, se obtiene:</p>
+
+  <div class="calculadora" spellcheck="false">
+      <div class="instruccion">var c1 = new Círculo(2.54);<br>c1.paCírculo</div>
+      <div class="resultado"></div>
+  </div>
+
+  <p class="text">Los diagramas de flujo, en GoJS, se crean como se muestra en el siguiente video, donde se elabora el diagrama de flujo para sumar dos números:</p>
+      
+  <div class="video">
+    <video width="399" src="https://cursosabiertos.usfx.bo/materias/sis101/capitulos/capitulo4/files/cap4_diagrama_gojs_1.mp4" controls=""></video>
+  </div>
+
+  <p class="text">Además, cualquier acción puede ser deshecha (undo) con el atajo estándar <strong class="style1">Ctrl+Z</strong> y rehecha (redo) con el atajo estándar <strong class="style1">Ctrl+Y</strong>.</p>
+  
+  <p class="text">En los teléfonos y tabletas se trabaja de la misma forma, sólo que varias de las opciones, como: copiar (Copy), pegar (Paste), cortar (Cut), eliminar (Delete), deshacer (Undo), rehacer (Redo), etc., están disponibles a través del menú contextual que aparece cuando se hace una pulsación larga en uno de los elementos de la gráfica. Además, en los ejercicios, para evaluar la gráfica (con Shift+Enter) debe estar seleccionado el texto de un nodo (de cualquier nodo), para que aparezca el teclado y sea posible pulsar las teclas Shift+Enter.</p>
+  
+<div class="ejercicio" id="ejercicio16" enunciado="1"><hr><div class="enunciado"><p class="ejercicio"><span class="ejercicio"></span></p></div><p class="pregunta"><span class="pregunta"></span>Elabore el diagrama de flujo "areaC", que reciba el lado "l" de un cuadrado y devuelva su área:\[\text{área = }l^2\]</p><div id="pregunta58" class="calculadora" spellcheck="false"><div class="instruccion">gojsGraph({divi, modelo: { "class": "go.GraphLinksModel",  "linkFromPortIdProperty": "fromPort",  "linkToPortIdProperty": "toPort",  "nodeDataArray": [ {"category":"Start", "text":"areaC", "key":-1, "loc":"172 -460"},{"category":"Input", "text":"lado:l", "key":-3, "loc":"172.00000000000009 -410.9999999999998"},{"category":"Start", "text":"fin", "key":-9, "loc":"172 -246.99999999999994"},{"category":"Output", "text":"a", "key":-10, "loc":"172 -298"},{"category":"Process", "text":"a =l**2", "key":-11, "loc":"172 -357"} ],  "linkDataArray": [ {"from":-1, "to":-3, "fromPort":"B", "toPort":"T", "points":[171.9999999999999,-445.5700001239776,171.9999999999999,-435.5700001239776,171.9999999999999,-434.9999999999999,172.00000000000014,-434.9999999999999,172.00000000000014,-434.4299998760222,172.00000000000014,-424.4299998760222]},{"from":-3, "to":-11, "fromPort":"B", "toPort":"T", "points":[172.00000000000014,-397.5700001239775,172.00000000000014,-387.5700001239775,172.00000000000014,-385.4999999999999,172,-385.4999999999999,172,-383.42999987602224,172,-373.42999987602224]},{"from":-11, "to":-10, "fromPort":"B", "toPort":"T", "points":[172,-340.57000012397754,172,-330.57000012397754,172,-327.39333329200736,172,-327.39333329200736,172,-324.21666646003723,172,-314.21666646003723]},{"from":-10, "to":-9, "fromPort":"B", "toPort":"T", "points":[172,-286.3240001487732,172,-276.3240001487732,172,-273.87700001239773,172,-273.87700001239773,172,-271.4299998760223,172,-261.4299998760223]} ]}}), modeloc: {"class":"go.GraphLinksModel","linkFromPortIdProperty":"fromPort","linkToPortIdProperty":"toPort","nodeDataArray":[{"category":"Start","text":"areaC","key":-1,"loc":"172 -460"},{"category":"Input","text":"lado: l","key":-3,"loc":"172.00000000000009 -410.9999999999998"},{"category":"Start","text":"fin","key":-9,"loc":"172 -246.99999999999994"},{"category":"Output","text":"a","key":-10,"loc":"172 -298"},{"category":"Process","text":"a = l*l_|l**2","key":-11,"loc":"172 -357"}],"linkDataArray":[{"from":-1,"to":-3,"fromPort":"B","toPort":"T","points":[171.9999999999999,-444.7333213806152,171.9999999999999,-434.7333213806152,172,-434.7333213806152,172,-435.26667861938455,172.00000000000009,-435.26667861938455,172.00000000000009,-425.26667861938455]},{"from":-10,"to":-9,"fromPort":"B","toPort":"T","points":[172,-285.3199856567383,172,-275.3199856567383,172,-273.7933321380615,172.00000000000006,-273.7933321380615,172.00000000000006,-272.2666786193847,172.00000000000006,-262.2666786193847]},{"from":-3,"to":-11,"fromPort":"B","toPort":"T","points":[172.00000000000009,-396.733321380615,172.00000000000009,-386.733321380615,172.00000000000009,-385.5,172.0000000000001,-385.5,172.0000000000001,-384.266678619385,172.0000000000001,-374.266678619385]},{"from":-11,"to":-10,"fromPort":"B","toPort":"T","points":[172.0000000000001,-339.73332138061545,172.0000000000001,-329.73332138061545,172.0000000000001,-327.6722262064617,172,-327.6722262064617,172,-325.6111310323079,172,-315.6111310323079]}]}</div><div class="resultado"></div></div><p class="pregunta"><span class="pregunta"></span>Codifique el diagrama de flujo en el método getter "areaC" de la clase "AreaC". La clase debe contar con un constructor que asigne un valor inicial a la propiedad "l" y se deben sobreescribir los métodos "valueOf" y "toString", de manera que devuelvan el valor de "l" como número y como texto respectivamente. Luego: a) cree el objeto "c", con un valor inicial igual a 12 y llame al método "areaC"; b) asigne a "l" el número 15 y llame al método "areaC"; c) Sume al objeto "c" el número 15; d) Empleando una cadena literal imprima el texto "El valor actual del lado es: (valor del objeto)`.</p><div id="pregunta59" class="calculadora" spellcheck="false"><div class="instruccion">var AreaC=class{<br>  constructor(l){<br>    this.l=l;<br>  }<br>  get areaC(){<br>    const a=this.l**2;<br>    return a;<br>  }<br>  valueOf(){<br>    return this.l;<br>  }<br>  toString(){<br>    return this.l.toString();<br>  }<br>};</div><div class="resultado"></div><div class="instruccion">var c=new AreaC(12);<br>c.areaC</div><div class="resultado"></div><div class="instruccion">c.l=15;<br>c.areaC</div><div class="resultado"></div><div class="instruccion">c+15</div><div class="resultado"></div><div class="instruccion">`El valor actual del lado es: ${c}`</div><div class="resultado"></div></div><br><label style="margin-left:0px;">Nota: </label><input type="text" class="itmostrar notas" value="100" disabled="disabled"><label style="padding-left:25px;">Puntos: </label><input type="text" class="itmostrar notas" value="20" disabled="disabled"><button class="btRepetir" style="margin-left:25px;" onclick="Ejercicio.repetir(event)">Repetir</button><hr></div> <!-- Ejercicio 16 -->
+  
+  
+
+
+    <div id="generarPrueba"><br><hr><label class="lnotacapitulo">Nota del capítulo: </label><input type="text" id="notaCapitulo" disabled="disabled" class="itnotacapitulo"><br><br><button id="btGenerarPrueba" style="visibility: visible;" onclick="capitulo.registrarCapitulo()">Iniciar defensa</button><button id="btEmplearBono" style="margin-left:1.1rem;width:9.686rem;display:none;" onclick="capitulo.emplearBono()">Emplear Bono</button><br><br></div>
+
+
+<p style="font-size: 0.9em;text-align:right;color: #0000ff2e;font-weight:bolder;position:fixed;top:-15px;right:20px;z-index:15;user-select:none;">Hernan G. Peñaranda V.</p></div><!-- Cierre del div capítulo -->
+
+          
+<div id="dato" style="display:none;">KqbJCJ0n938lCZ0oDIGpDIqrEJKu93CoDZ0aCJOp934sCoGnC30aC2GnP75jDG00</div>
+<div id="reg" style="display:none;" data-scroll-y="24803">CJ4xCJ4xCJ4xCJ4xCJ4xCJ4xCJ4xCJ4mC34mEp8mCJ0mC3ioC34mC30xCJ4mC30mEpGmC30nC3ipC30nC30xD30mC34mEpGmC30nC30mC30xCZ0nC000</div>
+
+
+
+
+<div style="top: 0px; z-index: 10002; position: fixed; display: none; text-align: center; left: 25%; width: 50%; background-color: rgb(245, 245, 245); padding: 16px; border: 16px solid rgb(68, 68, 68); border-radius: 10px; margin-top: 10px;"></div><div style="z-index: 10001; position: fixed; display: none; top: 0px; left: 0px; width: 100%; height: 100%; background-color: black; opacity: 0.8;"></div><div id="divDialogo" style="display: none;"><div onfocus="document.querySelector('#divDialogo input').focus();"><div>Carnet universitario</div><div>Escriba el número de su carnet universitario, verificando que el guión haya sido correctamente insertado.</div><input type="text" onkeydown="return Capitulo.divDialogo.funKeydown(event)" onkeyup="Capitulo.divDialogo.funKeyup(event)"><div><button onclick="Capitulo.divDialogo.funClick('aceptar');">Aceptar</button><button style="margin-left:35px;" onclick="Capitulo.divDialogo.funClick('cancelar');">Cancelar</button></div></div></div></body>
